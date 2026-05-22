@@ -1,7 +1,8 @@
+import yf from '@/lib/stock/yahoo-finance'
 import { NextRequest, NextResponse } from 'next/server'
-import YahooFinance from 'yahoo-finance2'
 
-const yf = new YahooFinance()
+
+
 
 export async function GET(request: NextRequest) {
   const ticker = request.nextUrl.searchParams.get('ticker')

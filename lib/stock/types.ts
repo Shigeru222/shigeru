@@ -29,7 +29,7 @@ export interface PolicyTheme {
   subtitle: string
   description: string
   keywords: string[]
-  color: 'blue' | 'green' | 'purple' | 'cyan' | 'orange' | 'red' | 'pink' | 'yellow'
+  color: 'blue' | 'green' | 'purple' | 'cyan' | 'orange' | 'red' | 'pink' | 'yellow' | 'indigo' | 'violet' | 'sky' | 'teal'
   icon: string
   representativeStocks: { ticker: string; name: string; reason: string }[]
 }

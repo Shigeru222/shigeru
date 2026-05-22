@@ -398,6 +398,46 @@ export const ANNUAL_POLICIES: AnnualPolicyEntry[] = [
       'economic-security': { priority: 'top', description: 'セキュリティ・クリアランス法施行。重要インフラ防護', budgetTrend: 'surge' },
     }
   },
+  {
+    year: 2025,
+    cabinet: '石破内閣 → 高市内閣',
+    overallTheme: '地方創生・AI立国・防衛力完成・成長戦略17分野始動',
+    economicContext: '日銀利上げ継続（0.5%）。賃上げ定着（春闘5%超）。ラピダス2nm試作開始。高市早苗首相就任（10月）。日本成長戦略本部発足（11月）。',
+    themePresence: {
+      'ai-semiconductor': { priority: 'top', description: 'AI立国戦略。データセンター国内整備、ラピダス量産化支援。半導体2035年190兆円市場目標', budgetTrend: 'surge' },
+      'gx': { priority: 'top', description: 'GX2040ビジョン実行。次世代原子力・洋上風力・水素社会実装加速。150兆円GX投資推進', budgetTrend: 'surge' },
+      'defense': { priority: 'top', description: '防衛費GDP2%達成（2027年）へ最終段階。トマホーク配備・無人機整備。43兆円計画実行', budgetTrend: 'surge' },
+      'digital-gov': { priority: 'top', description: '生成AI行政フル活用。マイナ保険証完全移行。行政手続き全デジタル化目標', budgetTrend: 'surge' },
+      'healthcare': { priority: 'high', description: '医療・介護費膨張への対応。創薬エコシステム整備・フレイル予防推進。バイオ医薬品産業育成', budgetTrend: 'increase' },
+      'childcare': { priority: 'top', description: 'こども・子育て支援金制度開始（月500円）。保育士待遇改善・学童保育拡充', budgetTrend: 'surge' },
+      'tourism': { priority: 'high', description: 'オーバーツーリズム対策と高付加価値観光。地方分散・インバウンド4,000万人目標', budgetTrend: 'stable' },
+      'economic-security': { priority: 'top', description: 'セキュリティ・クリアランス運用開始。重要鉱物サプライチェーン強靱化。17分野の経済安保', budgetTrend: 'surge' },
+      'quantum-fusion': { priority: 'high', description: '日本成長戦略本部で量子・核融合を重点分野に指定。量子技術イノベーション戦略を深化', budgetTrend: 'surge' },
+      'aerospace': { priority: 'top', description: '宇宙戦略基金1兆円を速やかに実行。H3ロケット本格商業運用開始。宇宙安全保障強化', budgetTrend: 'surge' },
+      'content': { priority: 'high', description: '日本発コンテンツ海外売上2033年20兆円目標を設定。クールジャパン戦略を抜本的強化', budgetTrend: 'surge' },
+      'shipbuilding': { priority: 'high', description: '造船業再生ロードマップ策定（2025年12月）。2035年に建造能力1,800万総トンへ倍増計画', budgetTrend: 'surge' },
+    }
+  },
+  {
+    year: 2026,
+    cabinet: '高市内閣',
+    overallTheme: '日本成長戦略・投資立国・骨太2026',
+    economicContext: '骨太の方針2026策定中（6月予定）。官民投資ロードマップ各分野で公表。2030年国内投資135兆円目標へ加速。米関税対応。',
+    themePresence: {
+      'ai-semiconductor': { priority: 'top', description: 'AI・半導体を17分野の中核に位置づけ。ラピダス2nm量産・AIロボット2040年60兆円市場形成', budgetTrend: 'surge' },
+      'gx': { priority: 'top', description: '資源エネルギーGXを17分野に明記。核融合・次世代原子力・洋上風力の社会実装加速', budgetTrend: 'surge' },
+      'defense': { priority: 'top', description: '防衛を17分野に明示。国産防衛装備品輸出・サイバー防衛・宇宙防衛の統合強化', budgetTrend: 'surge' },
+      'digital-gov': { priority: 'top', description: 'デジタル・情報安全を17分野に指定。サイバーセキュリティ産業・AI行政の国際標準化推進', budgetTrend: 'surge' },
+      'healthcare': { priority: 'top', description: '創薬・先端医療を17分野に格上げ。バイオベンチャー育成・国際共同治験促進', budgetTrend: 'surge' },
+      'childcare': { priority: 'high', description: '少子化対策継続。こども・子育て支援の充実と地方創生との連携強化', budgetTrend: 'increase' },
+      'tourism': { priority: 'high', description: '観光・MICE・コンテンツを連動。訪日客高付加価値化と地方分散促進', budgetTrend: 'stable' },
+      'economic-security': { priority: 'top', description: '重要鉱物・フードテック・港湾ロジを17分野に指定。サプライチェーン強靱化を最終形へ', budgetTrend: 'surge' },
+      'quantum-fusion': { priority: 'top', description: '量子・核融合の官民投資ロードマップ公表。核融合早期社会実装・量子産業創出に本格着手', budgetTrend: 'surge' },
+      'aerospace': { priority: 'top', description: '航空・宇宙の官民投資ロードマップ公表。月探査・宇宙ビジネス・次世代航空機の国際展開', budgetTrend: 'surge' },
+      'content': { priority: 'top', description: 'コンテンツ17分野で官民投資。次世代配信プラットフォーム・クリエイター支援・翻訳人材育成', budgetTrend: 'surge' },
+      'shipbuilding': { priority: 'top', description: '造船・海洋・防災を17分野に指定。官民1兆円投資ロードマップ公表。海洋資源開発推進', budgetTrend: 'surge' },
+    }
+  },
 ]
 
 // テーマ別の継続年数と累積優先度を計算するユーティリティ

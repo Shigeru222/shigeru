@@ -32,6 +32,10 @@ const THEME_COLOR: Record<string, string> = {
   'childcare':        'border-pink-500/50 bg-pink-500/10',
   'tourism':          'border-orange-500/50 bg-orange-500/10',
   'economic-security':'border-yellow-500/50 bg-yellow-500/10',
+  'quantum-fusion':   'border-indigo-500/50 bg-indigo-500/10',
+  'aerospace':        'border-violet-500/50 bg-violet-500/10',
+  'content':          'border-sky-500/50 bg-sky-500/10',
+  'shipbuilding':     'border-teal-500/50 bg-teal-500/10',
 }
 
 const SCORE_COLOR = (score: number) =>

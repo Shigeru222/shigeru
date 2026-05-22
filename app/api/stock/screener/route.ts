@@ -1,8 +1,9 @@
+import yf from '@/lib/stock/yahoo-finance'
 import { NextRequest, NextResponse } from 'next/server'
-import YahooFinance from 'yahoo-finance2'
+
 import { calculateAllBaseScores, calculateFinancialScore, applyScreenerFilter, ScreenerFilter } from '@/lib/stock/scoring'
 
-const yf = new YahooFinance()
+
 
 async function fetchFinancials(ticker: string) {
   try {
