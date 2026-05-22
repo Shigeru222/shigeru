@@ -10,6 +10,13 @@ import {
   Star,
   Calendar,
   Filter,
+  X,
+  BarChart2,
+  AlertTriangle,
+  Lightbulb,
+  BookOpen,
+  Globe,
+  Building2,
 } from 'lucide-react'
 import { POLICY_THEMES } from '@/lib/stock/policies'
 import { MARKET_RESEARCH } from '@/lib/stock/market-research'
@@ -23,30 +30,32 @@ interface SearchResult {
   type: string
 }
 
-const colorMap: Record<string, { border: string; bg: string; badge: string; icon: string }> = {
-  blue:   { border: 'border-blue-500/40',   bg: 'from-blue-900/20 to-blue-800/10',   badge: 'bg-blue-500/20 text-blue-300 border-blue-500/30',   icon: 'text-blue-400' },
-  green:  { border: 'border-green-500/40',  bg: 'from-green-900/20 to-green-800/10', badge: 'bg-green-500/20 text-green-300 border-green-500/30',  icon: 'text-green-400' },
-  purple: { border: 'border-purple-500/40', bg: 'from-purple-900/20 to-purple-800/10',badge: 'bg-purple-500/20 text-purple-300 border-purple-500/30',icon: 'text-purple-400' },
-  cyan:   { border: 'border-cyan-500/40',   bg: 'from-cyan-900/20 to-cyan-800/10',   badge: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30',     icon: 'text-cyan-400' },
-  orange: { border: 'border-orange-500/40', bg: 'from-orange-900/20 to-orange-800/10',badge: 'bg-orange-500/20 text-orange-300 border-orange-500/30',icon: 'text-orange-400' },
-  red:    { border: 'border-red-500/40',    bg: 'from-red-900/20 to-red-800/10',     badge: 'bg-red-500/20 text-red-300 border-red-500/30',         icon: 'text-red-400' },
-  pink:   { border: 'border-pink-500/40',   bg: 'from-pink-900/20 to-pink-800/10',   badge: 'bg-pink-500/20 text-pink-300 border-pink-500/30',      icon: 'text-pink-400' },
-  yellow: { border: 'border-yellow-500/40', bg: 'from-yellow-900/20 to-yellow-800/10',badge: 'bg-yellow-500/20 text-yellow-300 border-yellow-500/30',icon: 'text-yellow-400' },
+const colorMap: Record<string, { border: string; bg: string; badge: string; icon: string; btnBg: string }> = {
+  blue:   { border: 'border-blue-500/40',   bg: 'from-blue-900/20 to-blue-800/10',    badge: 'bg-blue-500/20 text-blue-300 border-blue-500/30',    icon: 'text-blue-400',   btnBg: 'bg-blue-500/15 hover:bg-blue-500/30 text-blue-300 border-blue-500/30' },
+  green:  { border: 'border-green-500/40',  bg: 'from-green-900/20 to-green-800/10',  badge: 'bg-green-500/20 text-green-300 border-green-500/30',  icon: 'text-green-400',  btnBg: 'bg-green-500/15 hover:bg-green-500/30 text-green-300 border-green-500/30' },
+  purple: { border: 'border-purple-500/40', bg: 'from-purple-900/20 to-purple-800/10',badge: 'bg-purple-500/20 text-purple-300 border-purple-500/30',icon: 'text-purple-400', btnBg: 'bg-purple-500/15 hover:bg-purple-500/30 text-purple-300 border-purple-500/30' },
+  cyan:   { border: 'border-cyan-500/40',   bg: 'from-cyan-900/20 to-cyan-800/10',    badge: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30',     icon: 'text-cyan-400',   btnBg: 'bg-cyan-500/15 hover:bg-cyan-500/30 text-cyan-300 border-cyan-500/30' },
+  orange: { border: 'border-orange-500/40', bg: 'from-orange-900/20 to-orange-800/10',badge: 'bg-orange-500/20 text-orange-300 border-orange-500/30',icon: 'text-orange-400', btnBg: 'bg-orange-500/15 hover:bg-orange-500/30 text-orange-300 border-orange-500/30' },
+  red:    { border: 'border-red-500/40',    bg: 'from-red-900/20 to-red-800/10',      badge: 'bg-red-500/20 text-red-300 border-red-500/30',         icon: 'text-red-400',    btnBg: 'bg-red-500/15 hover:bg-red-500/30 text-red-300 border-red-500/30' },
+  pink:   { border: 'border-pink-500/40',   bg: 'from-pink-900/20 to-pink-800/10',    badge: 'bg-pink-500/20 text-pink-300 border-pink-500/30',      icon: 'text-pink-400',   btnBg: 'bg-pink-500/15 hover:bg-pink-500/30 text-pink-300 border-pink-500/30' },
+  yellow: { border: 'border-yellow-500/40', bg: 'from-yellow-900/20 to-yellow-800/10',badge: 'bg-yellow-500/20 text-yellow-300 border-yellow-500/30',icon: 'text-yellow-400', btnBg: 'bg-yellow-500/15 hover:bg-yellow-500/30 text-yellow-300 border-yellow-500/30' },
 }
 
 function ThemeCard({
   theme,
   market,
   onStockClick,
+  onDetailClick,
 }: {
   theme: PolicyTheme
   market?: MarketResearch
   onStockClick: (ticker: string) => void
+  onDetailClick: (theme: PolicyTheme, market: MarketResearch) => void
 }) {
   const colors = colorMap[theme.color]
   return (
     <div
-      className={`glass rounded-2xl p-5 border ${colors.border} bg-gradient-to-br ${colors.bg} card-hover flex flex-col gap-4`}
+      className={`glass rounded-2xl p-5 border ${colors.border} bg-gradient-to-br ${colors.bg} flex flex-col gap-4`}
     >
       {/* Card header */}
       <div className="flex items-start gap-3">
@@ -81,14 +90,20 @@ function ThemeCard({
       {/* Keywords */}
       <div className="flex flex-wrap gap-1.5">
         {theme.keywords.slice(0, 4).map(k => (
-          <span
-            key={k}
-            className={`text-xs px-2 py-0.5 rounded-full border ${colors.badge}`}
-          >
-            {k}
-          </span>
+          <span key={k} className={`text-xs px-2 py-0.5 rounded-full border ${colors.badge}`}>{k}</span>
         ))}
       </div>
+
+      {/* Market research detail button */}
+      {market && (
+        <button
+          onClick={() => onDetailClick(theme, market)}
+          className={`w-full text-xs py-1.5 rounded-lg border transition-colors flex items-center justify-center gap-1.5 ${colors.btnBg}`}
+        >
+          <BarChart2 className="w-3.5 h-3.5" />
+          市場調査の詳細を見る
+        </button>
+      )}
 
       {/* Representative stocks */}
       <div className="flex flex-col gap-1.5">
@@ -109,6 +124,235 @@ function ThemeCard({
   )
 }
 
+function MarketResearchModal({
+  theme,
+  market,
+  onClose,
+}: {
+  theme: PolicyTheme
+  market: MarketResearch
+  onClose: () => void
+}) {
+  const colors = colorMap[theme.color]
+  const mr = market as MarketResearch & {
+    overview?: string
+    currentChallenges?: { title: string; description: string; severity: 'high' | 'medium' | 'low' }[]
+    investmentResearch?: { title: string; detail: string; implication: string }[]
+    dataSources?: { name: string; organization: string; year: string; type: string }[]
+  }
+
+  const severityConfig = {
+    high:   { label: '高', cls: 'bg-red-500/20 text-red-300 border-red-500/30' },
+    medium: { label: '中', cls: 'bg-yellow-500/20 text-yellow-300 border-yellow-500/30' },
+    low:    { label: '低', cls: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
+  }
+
+  const sourceTypeIcon: Record<string, typeof Globe> = {
+    government: Building2,
+    industry: BarChart2,
+    research: BookOpen,
+    media: Globe,
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      {/* Backdrop */}
+      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
+
+      {/* Modal */}
+      <div
+        className={`relative w-full sm:max-w-2xl max-h-[90dvh] overflow-y-auto glass rounded-t-2xl sm:rounded-2xl border ${colors.border} flex flex-col`}
+        style={{ background: 'rgba(15,23,42,0.97)' }}
+      >
+        {/* Header */}
+        <div className={`sticky top-0 z-10 flex items-center gap-3 p-5 border-b border-white/10 bg-gradient-to-r ${colors.bg}`}
+          style={{ background: 'rgba(15,23,42,0.95)' }}>
+          <span className="text-3xl">{theme.icon}</span>
+          <div className="flex-1 min-w-0">
+            <h2 className="text-white font-black text-lg leading-tight">{theme.title}</h2>
+            <p className={`text-xs ${colors.icon}`}>{theme.subtitle} — 市場調査レポート</p>
+          </div>
+          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white transition-colors">
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        <div className="p-5 space-y-6">
+          {/* 市場の概要 */}
+          {mr.overview && (
+            <section>
+              <h3 className="text-white font-bold text-sm flex items-center gap-2 mb-3">
+                <Globe className={`w-4 h-4 ${colors.icon}`} />
+                市場の概要
+              </h3>
+              <p className="text-slate-300 text-sm leading-relaxed">{mr.overview}</p>
+            </section>
+          )}
+
+          {/* 市場規模・成長性 */}
+          <section>
+            <h3 className="text-white font-bold text-sm flex items-center gap-2 mb-3">
+              <BarChart2 className={`w-4 h-4 ${colors.icon}`} />
+              市場規模・成長性
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="rounded-lg bg-white/5 p-3 space-y-1">
+                <p className="text-slate-500 text-xs">国内市場規模</p>
+                <p className="text-white text-sm font-medium">{market.marketSize.japan}</p>
+              </div>
+              <div className="rounded-lg bg-white/5 p-3 space-y-1">
+                <p className="text-slate-500 text-xs">世界市場規模</p>
+                <p className="text-white text-sm font-medium">{market.marketSize.global}</p>
+              </div>
+              <div className="rounded-lg bg-white/5 p-3 space-y-1">
+                <p className="text-slate-500 text-xs">CAGR（年平均成長率）</p>
+                <p className={`text-sm font-bold ${colors.icon}`}>{market.growth.cagr}</p>
+              </div>
+              <div className="rounded-lg bg-white/5 p-3 space-y-1">
+                <p className="text-slate-500 text-xs">予測市場規模（{market.growth.projectedYear}年）</p>
+                <p className="text-white text-sm font-medium">{market.growth.projectedSize}</p>
+              </div>
+            </div>
+            <div className="mt-3 rounded-lg bg-white/5 p-3">
+              <p className="text-slate-500 text-xs mb-2">成長ドライバー</p>
+              <ul className="space-y-1">
+                {market.growth.growthDrivers.map((d, i) => (
+                  <li key={i} className="text-slate-300 text-xs flex gap-2">
+                    <span className={`shrink-0 font-bold ${colors.icon}`}>▸</span>
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          {/* 市場が抱える現在の主要な課題 */}
+          {mr.currentChallenges && mr.currentChallenges.length > 0 && (
+            <section>
+              <h3 className="text-white font-bold text-sm flex items-center gap-2 mb-3">
+                <AlertTriangle className="w-4 h-4 text-yellow-400" />
+                市場が抱える現在の主要な課題
+              </h3>
+              <div className="space-y-2">
+                {mr.currentChallenges.map((c, i) => (
+                  <div key={i} className="rounded-lg bg-white/5 p-3 flex gap-3">
+                    <span className={`text-xs px-1.5 py-0.5 rounded border shrink-0 h-fit font-bold ${severityConfig[c.severity].cls}`}>
+                      {severityConfig[c.severity].label}
+                    </span>
+                    <div>
+                      <p className="text-white text-xs font-bold mb-0.5">{c.title}</p>
+                      <p className="text-slate-400 text-xs leading-relaxed">{c.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* 株式投資判断に有用な調査の結果 */}
+          {mr.investmentResearch && mr.investmentResearch.length > 0 && (
+            <section>
+              <h3 className="text-white font-bold text-sm flex items-center gap-2 mb-3">
+                <Lightbulb className={`w-4 h-4 ${colors.icon}`} />
+                株式投資判断に有用な調査の結果
+              </h3>
+              <div className="space-y-3">
+                {mr.investmentResearch.map((r, i) => (
+                  <div key={i} className="rounded-lg bg-white/5 p-3 border-l-2 border-l-current" style={{ borderColor: 'rgba(148,163,184,0.3)' }}>
+                    <p className="text-white text-xs font-bold mb-1">{r.title}</p>
+                    <p className="text-slate-300 text-xs leading-relaxed mb-2">{r.detail}</p>
+                    <p className={`text-xs font-medium flex gap-1.5 items-start ${colors.icon}`}>
+                      <span className="shrink-0">→</span>
+                      {r.implication}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* 政府支援 */}
+          <section>
+            <h3 className="text-white font-bold text-sm flex items-center gap-2 mb-3">
+              <Building2 className={`w-4 h-4 ${colors.icon}`} />
+              政府支援規模
+            </h3>
+            <div className="rounded-lg bg-white/5 p-3 mb-3">
+              <p className="text-slate-500 text-xs">累積支援規模</p>
+              <p className={`text-sm font-bold mt-1 ${colors.icon}`}>{market.govSupport.totalBudget}</p>
+            </div>
+            <div className="space-y-2">
+              {market.govSupport.keyPrograms.map((p, i) => (
+                <div key={i} className="rounded-lg bg-white/5 p-3">
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <p className="text-white text-xs font-bold">{p.name}</p>
+                    <span className={`text-xs font-bold shrink-0 ${colors.icon}`}>{p.amount}</span>
+                  </div>
+                  <p className="text-slate-400 text-xs leading-relaxed">{p.description}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* エコシステム */}
+          <section>
+            <h3 className="text-white font-bold text-sm flex items-center gap-2 mb-3">
+              <TrendingUp className={`w-4 h-4 ${colors.icon}`} />
+              バリューチェーン（関連銘柄の位置づけ）
+            </h3>
+            <div className="grid grid-cols-3 gap-2 text-xs">
+              {[
+                { label: '川上', items: market.ecosystem.upstream },
+                { label: '川中', items: market.ecosystem.midstream },
+                { label: '川下', items: market.ecosystem.downstream },
+              ].map(({ label, items }) => (
+                <div key={label} className="rounded-lg bg-white/5 p-2">
+                  <p className={`font-bold mb-2 ${colors.icon}`}>{label}</p>
+                  <ul className="space-y-1">
+                    {items.map((item, i) => <li key={i} className="text-slate-400 text-xs leading-tight">{item}</li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* 投資ハイライト */}
+          <section className={`rounded-xl p-4 border ${colors.border} bg-gradient-to-br ${colors.bg}`}>
+            <p className={`text-xs font-bold mb-2 ${colors.icon}`}>投資機会サマリー</p>
+            <p className="text-slate-200 text-sm leading-relaxed">{market.investmentHighlight}</p>
+          </section>
+
+          {/* データの出所 */}
+          {mr.dataSources && mr.dataSources.length > 0 && (
+            <section>
+              <h3 className="text-white font-bold text-sm flex items-center gap-2 mb-3">
+                <BookOpen className="w-4 h-4 text-slate-400" />
+                データの出所
+              </h3>
+              <div className="space-y-2">
+                {mr.dataSources.map((s, i) => {
+                  const Icon = sourceTypeIcon[s.type] ?? Globe
+                  return (
+                    <div key={i} className="flex items-start gap-2 text-xs text-slate-400">
+                      <Icon className="w-3.5 h-3.5 shrink-0 mt-0.5 text-slate-500" />
+                      <span>
+                        <span className="text-slate-200 font-medium">{s.name}</span>
+                        {' / '}{s.organization}
+                        {s.year && <span className="text-slate-500">（{s.year}）</span>}
+                      </span>
+                    </div>
+                  )
+                })}
+              </div>
+              <p className="text-slate-600 text-xs mt-3">※ 本データは公開情報を基に整理したものであり、投資推奨ではありません。</p>
+            </section>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export default function StockPage() {
   const router = useRouter()
   const [query, setQuery] = useState('')
@@ -120,12 +364,34 @@ export default function StockPage() {
   const inputRef = useRef<HTMLInputElement>(null)
   const dropdownRef = useRef<HTMLDivElement>(null)
 
+  const [modalTheme, setModalTheme] = useState<PolicyTheme | null>(null)
+  const [modalMarket, setModalMarket] = useState<MarketResearch | null>(null)
+
   const navigateToStock = useCallback(
     (ticker: string) => {
       router.push(`/stock/${encodeURIComponent(ticker)}`)
     },
     [router],
   )
+
+  const openModal = useCallback((theme: PolicyTheme, market: MarketResearch) => {
+    setModalTheme(theme)
+    setModalMarket(market)
+  }, [])
+
+  const closeModal = useCallback(() => {
+    setModalTheme(null)
+    setModalMarket(null)
+  }, [])
+
+  // Close modal on Escape
+  useEffect(() => {
+    function handleKey(e: KeyboardEvent) {
+      if (e.key === 'Escape') closeModal()
+    }
+    document.addEventListener('keydown', handleKey)
+    return () => document.removeEventListener('keydown', handleKey)
+  }, [closeModal])
 
   // Debounced search
   useEffect(() => {
@@ -173,7 +439,6 @@ export default function StockPage() {
   function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
     if (!showDropdown || searchResults.length === 0) {
       if (e.key === 'Enter' && query.trim()) {
-        // Try navigating with the query as ticker directly (e.g. 7203.T)
         const ticker = query.trim().toUpperCase()
         if (/^\d{4}\.T$/i.test(ticker) || /^[A-Z]{1,5}$/.test(ticker)) {
           navigateToStock(ticker)
@@ -201,7 +466,6 @@ export default function StockPage() {
     }
   }
 
-  // Collect all popular stocks across themes (deduplicated)
   const popularStocks = Array.from(
     new Map(
       POLICY_THEMES.flatMap(t => t.representativeStocks).map(s => [s.ticker, s]),
@@ -210,8 +474,12 @@ export default function StockPage() {
 
   return (
     <main className="min-h-screen relative">
-      {/* Mesh background */}
       <div className="mesh-bg" />
+
+      {/* Market Research Modal */}
+      {modalTheme && modalMarket && (
+        <MarketResearchModal theme={modalTheme} market={modalMarket} onClose={closeModal} />
+      )}
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 py-8">
         {/* Header */}
@@ -351,6 +619,7 @@ export default function StockPage() {
                 theme={theme}
                 market={MARKET_RESEARCH.find(m => m.themeId === theme.id)}
                 onStockClick={navigateToStock}
+                onDetailClick={openModal}
               />
             ))}
           </div>
