@@ -17,6 +17,10 @@ const THEME_COLOR_MAP: Record<string, string> = {
   'childcare': 'pink',
   'tourism': 'orange',
   'economic-security': 'yellow',
+  'quantum-fusion': 'indigo',
+  'aerospace': 'violet',
+  'content': 'sky',
+  'shipbuilding': 'teal',
 }
 
 const COLOR_CLASSES: Record<string, { bg: string; border: string; text: string; badge: string }> = {
@@ -28,6 +32,10 @@ const COLOR_CLASSES: Record<string, { bg: string; border: string; text: string; 
   pink:   { bg: 'bg-pink-400/10',   border: 'border-pink-400/40',   text: 'text-pink-400',   badge: 'bg-pink-400/20 text-pink-300' },
   orange: { bg: 'bg-orange-400/10', border: 'border-orange-400/40', text: 'text-orange-400', badge: 'bg-orange-400/20 text-orange-300' },
   yellow: { bg: 'bg-yellow-400/10', border: 'border-yellow-400/40', text: 'text-yellow-400', badge: 'bg-yellow-400/20 text-yellow-300' },
+  indigo: { bg: 'bg-indigo-400/10', border: 'border-indigo-400/40', text: 'text-indigo-400', badge: 'bg-indigo-400/20 text-indigo-300' },
+  violet: { bg: 'bg-violet-400/10', border: 'border-violet-400/40', text: 'text-violet-400', badge: 'bg-violet-400/20 text-violet-300' },
+  sky:    { bg: 'bg-sky-400/10',    border: 'border-sky-400/40',    text: 'text-sky-400',    badge: 'bg-sky-400/20 text-sky-300' },
+  teal:   { bg: 'bg-teal-400/10',   border: 'border-teal-400/40',   text: 'text-teal-400',   badge: 'bg-teal-400/20 text-teal-300' },
 }
 
 const PRIORITY_CONFIG: Record<string, { label: string; color: string; intensity: number }> = {

@@ -1115,6 +1115,60 @@ export const CANDIDATE_STOCKS: CandidateStock[] = [
     sector: '海運業',
     marketCapTier: 'large',
   },
+
+  // ── 量子・核融合 ──────────────────────────────────────────────────────────
+  { ticker: '6702.T', name: '富士通', sector: 'IT・サービス', marketCapTier: 'large',
+    themes: [{ themeId: 'quantum-fusion', benefitType: 'primary', reason: '国産量子コンピュータを商用化。政府・研究機関向け量子クラウドを提供' }] },
+  { ticker: '6701.T', name: 'NEC', sector: 'IT・電機', marketCapTier: 'large',
+    themes: [{ themeId: 'quantum-fusion', benefitType: 'primary', reason: '量子暗号通信・量子センサー技術で国内トップ。政府安全保障網整備に参画' }] },
+  { ticker: '7013.T', name: 'IHI', sector: '重工業', marketCapTier: 'large',
+    themes: [{ themeId: 'quantum-fusion', benefitType: 'primary', reason: '核融合炉の超伝導コイル・ブランケット製造。ITER（国際熱核融合実験炉）に参画' }] },
+
+  // ── 航空・宇宙 ────────────────────────────────────────────────────────────
+  { ticker: '7011.T', name: '三菱重工業', sector: '重工業', marketCapTier: 'large',
+    themes: [{ themeId: 'aerospace', benefitType: 'primary', reason: 'H3ロケット開発・製造の中核。宇宙防衛・人工衛星打ち上げ事業を展開' }] },
+  { ticker: '7013.T', name: 'IHI', sector: '重工業', marketCapTier: 'large',
+    themes: [{ themeId: 'aerospace', benefitType: 'primary', reason: 'ロケットエンジン開発の国内最大手。航空エンジン・宇宙推進システムを製造' }] },
+  { ticker: '7012.T', name: '川崎重工業', sector: '重工業', marketCapTier: 'large',
+    themes: [{ themeId: 'aerospace', benefitType: 'primary', reason: '航空機部品・防衛ヘリコプター・宇宙機器製造。JAXAとの連携が深い' }] },
+  { ticker: '6701.T', name: 'NEC', sector: 'IT・電機', marketCapTier: 'large',
+    themes: [{ themeId: 'aerospace', benefitType: 'primary', reason: '人工衛星システム・地球観測・宇宙通信インフラを手掛ける' }] },
+  { ticker: '6503.T', name: '三菱電機', sector: '電機', marketCapTier: 'large',
+    themes: [{ themeId: 'aerospace', benefitType: 'primary', reason: '通信衛星・気象衛星・防衛用レーダーシステムを製造' }] },
+  { ticker: '9348.T', name: 'ispace', sector: '宇宙・スタートアップ', marketCapTier: 'small',
+    themes: [{ themeId: 'aerospace', benefitType: 'primary', reason: '民間月面探査企業。SpaceXと協業し月面輸送サービスを展開' }] },
+
+  // ── コンテンツ・クリエイター産業 ────────────────────────────────────────
+  { ticker: '7974.T', name: '任天堂', sector: 'ゲーム・エンタメ', marketCapTier: 'large',
+    themes: [{ themeId: 'content', benefitType: 'primary', reason: '世界的ゲームIP（マリオ・ゼルダ等）保有。テーマパーク・映画化でIP収益最大化' }] },
+  { ticker: '7832.T', name: 'バンダイナムコHD', sector: 'ゲーム・エンタメ', marketCapTier: 'large',
+    themes: [{ themeId: 'content', benefitType: 'primary', reason: 'ガンダム等の強力IP×ゲーム×玩具でグローバル展開' }] },
+  { ticker: '9684.T', name: 'スクウェア・エニックスHD', sector: 'ゲーム', marketCapTier: 'mid',
+    themes: [{ themeId: 'content', benefitType: 'primary', reason: 'FF・ドラクエ等の世界的RPGブランドを保有。海外収益が拡大中' }] },
+  { ticker: '9697.T', name: 'カプコン', sector: 'ゲーム', marketCapTier: 'mid',
+    themes: [{ themeId: 'content', benefitType: 'primary', reason: 'バイオハザード・モンハン等のIPで世界展開。海外売上80%超の純輸出型企業' }] },
+  { ticker: '9468.T', name: 'KADOKAWA', sector: 'メディア・出版', marketCapTier: 'mid',
+    themes: [{ themeId: 'content', benefitType: 'primary', reason: 'マンガ・アニメ・ゲームの複合IP企業。Webtoon・海外展開を積極化' }] },
+  { ticker: '4751.T', name: 'サイバーエージェント', sector: 'IT・メディア', marketCapTier: 'large',
+    themes: [{ themeId: 'content', benefitType: 'secondary', reason: 'アベマTV・ゲーム事業でコンテンツ配信・制作に注力' }] },
+  { ticker: '2432.T', name: 'DeNA', sector: 'IT・ゲーム', marketCapTier: 'mid',
+    themes: [{ themeId: 'content', benefitType: 'secondary', reason: 'モバイルゲーム・プロ野球コンテンツでIPビジネスを展開' }] },
+
+  // ── 造船・海洋・強靱化 ───────────────────────────────────────────────────
+  { ticker: '7011.T', name: '三菱重工業', sector: '重工業', marketCapTier: 'large',
+    themes: [{ themeId: 'shipbuilding', benefitType: 'primary', reason: '大型LNG船・軍艦建造の実績。造船復活戦略の中核企業として国家支援を受ける' }] },
+  { ticker: '7012.T', name: '川崎重工業', sector: '重工業', marketCapTier: 'large',
+    themes: [{ themeId: 'shipbuilding', benefitType: 'primary', reason: 'LNG船・潜水艦・液化水素運搬船を手掛ける。海洋エネルギー輸送にも強み' }] },
+  { ticker: '9101.T', name: '日本郵船', sector: '海運', marketCapTier: 'large',
+    themes: [{ themeId: 'shipbuilding', benefitType: 'primary', reason: '世界最大級の海運会社。洋上風力設置船・LNG輸送船で脱炭素海洋インフラをリード' }] },
+  { ticker: '9104.T', name: '商船三井', sector: '海運', marketCapTier: 'large',
+    themes: [{ themeId: 'shipbuilding', benefitType: 'primary', reason: 'LNG・石炭・鉄鉱石の海上輸送大手。クルーズ船・洋上風力事業でも存在感' }] },
+  { ticker: '9107.T', name: '川崎汽船', sector: '海運', marketCapTier: 'large',
+    themes: [{ themeId: 'shipbuilding', benefitType: 'secondary', reason: '海上コンテナ輸送の大手。LNG輸送・エネルギー海運で成長期待' }] },
+  { ticker: '1801.T', name: '大成建設', sector: '建設', marketCapTier: 'large',
+    themes: [{ themeId: 'shipbuilding', benefitType: 'secondary', reason: '国土強靱化・防災インフラ工事の大手ゼネコン。安定した官需受注が続く' }] },
+  { ticker: '1803.T', name: '清水建設', sector: '建設', marketCapTier: 'large',
+    themes: [{ themeId: 'shipbuilding', benefitType: 'secondary', reason: '防災・強靱化インフラ工事に強み。官公庁向け大型プロジェクトを安定受注' }] },
 ]
 
 /**

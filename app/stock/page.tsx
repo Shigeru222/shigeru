@@ -39,6 +39,10 @@ const colorMap: Record<string, { border: string; bg: string; badge: string; icon
   red:    { border: 'border-red-500/40',    bg: 'from-red-900/20 to-red-800/10',      badge: 'bg-red-500/20 text-red-300 border-red-500/30',         icon: 'text-red-400',    btnBg: 'bg-red-500/15 hover:bg-red-500/30 text-red-300 border-red-500/30' },
   pink:   { border: 'border-pink-500/40',   bg: 'from-pink-900/20 to-pink-800/10',    badge: 'bg-pink-500/20 text-pink-300 border-pink-500/30',      icon: 'text-pink-400',   btnBg: 'bg-pink-500/15 hover:bg-pink-500/30 text-pink-300 border-pink-500/30' },
   yellow: { border: 'border-yellow-500/40', bg: 'from-yellow-900/20 to-yellow-800/10',badge: 'bg-yellow-500/20 text-yellow-300 border-yellow-500/30',icon: 'text-yellow-400', btnBg: 'bg-yellow-500/15 hover:bg-yellow-500/30 text-yellow-300 border-yellow-500/30' },
+  indigo: { border: 'border-indigo-500/40', bg: 'from-indigo-900/20 to-indigo-800/10',badge: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30',icon: 'text-indigo-400', btnBg: 'bg-indigo-500/15 hover:bg-indigo-500/30 text-indigo-300 border-indigo-500/30' },
+  violet: { border: 'border-violet-500/40', bg: 'from-violet-900/20 to-violet-800/10',badge: 'bg-violet-500/20 text-violet-300 border-violet-500/30',icon: 'text-violet-400', btnBg: 'bg-violet-500/15 hover:bg-violet-500/30 text-violet-300 border-violet-500/30' },
+  sky:    { border: 'border-sky-500/40',    bg: 'from-sky-900/20 to-sky-800/10',      badge: 'bg-sky-500/20 text-sky-300 border-sky-500/30',         icon: 'text-sky-400',    btnBg: 'bg-sky-500/15 hover:bg-sky-500/30 text-sky-300 border-sky-500/30' },
+  teal:   { border: 'border-teal-500/40',   bg: 'from-teal-900/20 to-teal-800/10',   badge: 'bg-teal-500/20 text-teal-300 border-teal-500/30',      icon: 'text-teal-400',   btnBg: 'bg-teal-500/15 hover:bg-teal-500/30 text-teal-300 border-teal-500/30' },
 }
 
 function ThemeCard({
