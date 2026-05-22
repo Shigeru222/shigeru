@@ -398,6 +398,22 @@ export const ANNUAL_POLICIES: AnnualPolicyEntry[] = [
       'economic-security': { priority: 'top', description: 'セキュリティ・クリアランス法施行。重要インフラ防護', budgetTrend: 'surge' },
     }
   },
+  {
+    year: 2025,
+    cabinet: '石破内閣',
+    overallTheme: '地方創生・AI立国・防衛力完成・賃上げ定着',
+    economicContext: '日銀利上げ継続（0.5%→0.75%）。賃上げ定着（春闘5%超）。ラピダス2nm試作開始。能登復興。米トランプ関税圧力。',
+    themePresence: {
+      'ai-semiconductor': { priority: 'top', description: 'AI立国戦略。データセンター国内整備、ラピダス量産化支援継続。生成AI産業活用', budgetTrend: 'surge' },
+      'gx': { priority: 'top', description: 'GX2040ビジョン実行。次世代原子力・洋上風力・水素社会実装加速', budgetTrend: 'surge' },
+      'defense': { priority: 'top', description: '防衛費GDP2%達成（2027年）へ最終段階。トマホーク配備・無人機整備', budgetTrend: 'surge' },
+      'digital-gov': { priority: 'top', description: '生成AI行政フル活用。マイナ保険証完全移行。行政手続き全デジタル化目標', budgetTrend: 'surge' },
+      'healthcare': { priority: 'high', description: '医療・介護費膨張への対応。創薬エコシステム整備。フレイル予防推進', budgetTrend: 'increase' },
+      'childcare': { priority: 'top', description: 'こども・子育て支援金制度開始（月500円）。保育士待遇改善・学童保育拡充', budgetTrend: 'surge' },
+      'tourism': { priority: 'high', description: 'オーバーツーリズム対策と高付加価値化。地方観光・分散型インバウンド推進', budgetTrend: 'stable' },
+      'economic-security': { priority: 'top', description: 'セキュリティ・クリアランス運用開始。AIガバナンス・重要技術の国際連携', budgetTrend: 'surge' },
+    }
+  },
 ]
 
 // テーマ別の継続年数と累積優先度を計算するユーティリティ

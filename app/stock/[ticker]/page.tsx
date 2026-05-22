@@ -55,9 +55,12 @@ function fmt(n: number | undefined, digits = 2): string {
 
 function fmtBig(n: number | undefined): string {
   if (n == null) return '—'
-  if (n >= 1e12) return `${(n / 1e12).toFixed(1)}兆円`
-  if (n >= 1e8) return `${(n / 1e8).toFixed(0)}億円`
-  return `${(n / 1e4).toFixed(0)}万円`
+  const abs = Math.abs(n)
+  const sign = n < 0 ? '-' : ''
+  if (abs >= 1e12) return `${sign}${(abs / 1e12).toFixed(1)}兆円`
+  if (abs >= 1e8) return `${sign}${(abs / 1e8).toFixed(1)}億円`
+  if (abs >= 1e4) return `${sign}${(abs / 1e4).toFixed(0)}万円`
+  return `${n.toLocaleString('ja-JP')}円`
 }
 
 function fmtVol(n: number | undefined): string {
