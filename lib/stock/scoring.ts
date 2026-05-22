@@ -352,18 +352,22 @@ export function calculateFinancialScore(
  */
 export function applyScreenerFilter(scores: StockScore[], filter: ScreenerFilter): StockScore[] {
   return scores.filter(score => {
-    // Theme filter
-    if (filter.themeIds.length > 0) {
-      const themeSet = new Set(filter.themeIds)
-      const hasMatchingTheme = score.themes.some(t => themeSet.has(t.themeId))
-      if (!hasMatchingTheme) return false
-    }
+    // Theme + BenefitType: evaluated jointly per theme entry.
+    // A single entry must satisfy BOTH conditions so that e.g. selecting
+    // "AI・半導体 + 直接受益" only includes stocks whose ai-semiconductor
+    // entry itself is "primary", not stocks that are primary for a different theme.
+    const hasThemeFilter   = filter.themeIds.length > 0
+    const hasBenefitFilter = filter.benefitTypes.length > 0
 
-    // BenefitType filter
-    if (filter.benefitTypes.length > 0) {
-      const typeSet = new Set(filter.benefitTypes)
-      const hasMatchingType = score.themes.some(t => typeSet.has(t.benefitType))
-      if (!hasMatchingType) return false
+    if (hasThemeFilter || hasBenefitFilter) {
+      const themeSet = new Set(filter.themeIds)
+      const typeSet  = new Set(filter.benefitTypes)
+      const hasMatch = score.themes.some(t => {
+        const themeOk  = !hasThemeFilter  || themeSet.has(t.themeId)
+        const benefitOk = !hasBenefitFilter || typeSet.has(t.benefitType)
+        return themeOk && benefitOk
+      })
+      if (!hasMatch) return false
     }
 
     // MarketCap tier filter
