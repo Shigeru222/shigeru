@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation'
 import {
   Search,
   TrendingUp,
-  ArrowLeft,
   ChevronRight,
   Loader2,
   Star,
@@ -215,15 +214,6 @@ export default function StockPage() {
       <div className="mesh-bg" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 py-8">
-        {/* Back button */}
-        <button
-          onClick={() => router.push('/')}
-          className="flex items-center gap-2 text-slate-400 hover:text-white transition-colors mb-8 group"
-        >
-          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-          <span className="text-sm">ホームに戻る</span>
-        </button>
-
         {/* Header */}
         <div className="text-center mb-10">
           <div className="flex items-center justify-center gap-3 mb-3">
