@@ -394,7 +394,7 @@ export default function ScreenerPage() {
                 <Search className="w-4 h-4 text-blue-400" />
                 任意の銘柄を検索
               </h2>
-              <p className="text-slate-500 text-xs mb-3">銘柄名・ティッカー（例: 4258.T）で東証全銘柄から動的スコアリング</p>
+              <p className="text-slate-500 text-xs mb-3">証券コード（例: 4259）または英語社名で東証全銘柄から動的スコアリング</p>
               <div className="flex gap-2">
                 <input
                   ref={searchInputRef}
@@ -402,7 +402,7 @@ export default function ScreenerPage() {
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
                   onKeyDown={e => e.key === 'Enter' && handleSearch()}
-                  placeholder="例: エクサウィザーズ、AI、4258.T"
+                  placeholder="例: 4259、ExaWizards、PKSHA"
                   className="flex-1 glass rounded-lg px-3 py-2 text-sm text-white placeholder-slate-600 outline-none focus:border-blue-500/50 border border-white/8 transition-colors min-w-0"
                 />
                 <button

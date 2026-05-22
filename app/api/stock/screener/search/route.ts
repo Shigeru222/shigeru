@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createDynamicCandidateStock } from '@/lib/stock/industry-theme-map'
 import { calculateBaseScore, calculateFinancialScore } from '@/lib/stock/scoring'
 
-// GET /api/stock/screener/search?q=エクサウィザーズ  or  ?q=4258.T
+// GET /api/stock/screener/search?q=エクサウィザーズ  or  ?q=4259  or  ?q=4259.T
 export async function GET(request: NextRequest) {
   const query = (request.nextUrl.searchParams.get('q') ?? '').trim()
   if (query.length < 1) {
@@ -13,23 +13,41 @@ export async function GET(request: NextRequest) {
   try {
     let tickers: string[] = []
 
-    if (/^\d{4}\.T$/i.test(query)) {
-      // Direct ticker lookup
-      tickers = [query.toUpperCase()]
+    if (/^\d{4}(\.T)?$/i.test(query)) {
+      // 4-digit code with or without .T suffix → direct lookup
+      const code = query.replace(/\.T$/i, '')
+      tickers = [`${code}.T`]
     } else {
-      const searchResult = await yf.search(query, {
-        quotesCount: 15,
-        newsCount: 0,
-      })
-      const quotes = (searchResult as { quotes?: { symbol?: string; quoteType?: string }[] }).quotes ?? []
-      tickers = quotes
-        .filter(q => q.symbol?.endsWith('.T') && q.quoteType === 'EQUITY')
-        .slice(0, 8)
-        .map(q => q.symbol as string)
+      // Text search — Yahoo Finance search works best with English/romaji.
+      // Try the query as-is first; if it returns nothing, also try with
+      // a stripped version (remove common Japanese suffixes).
+      const trySearch = async (q: string) => {
+        const res = await yf.search(q, { quotesCount: 15, newsCount: 0 })
+        const quotes = (res as { quotes?: { symbol?: string; quoteType?: string }[] }).quotes ?? []
+        return quotes
+          .filter(q => q.symbol?.endsWith('.T') && q.quoteType === 'EQUITY')
+          .slice(0, 8)
+          .map(q => q.symbol as string)
+      }
+
+      tickers = await trySearch(query)
+
+      // If no results and query contains Japanese, try stripping 株式会社/HD/ホールディングス etc.
+      if (tickers.length === 0 && /[　-鿿]/.test(query)) {
+        const simplified = query
+          .replace(/株式会社|ホールディングス|ホールディング|グループ|HD|Inc\.|Inc|Corp\./gi, '')
+          .trim()
+        if (simplified && simplified !== query) {
+          tickers = await trySearch(simplified)
+        }
+      }
     }
 
     if (tickers.length === 0) {
-      return NextResponse.json({ results: [], message: '東証上場銘柄が見つかりませんでした' })
+      return NextResponse.json({
+        results: [],
+        message: '東証上場銘柄が見つかりませんでした。証券コード（例: 4259）で検索するか、英語名をお試しください。',
+      })
     }
 
     const results = (

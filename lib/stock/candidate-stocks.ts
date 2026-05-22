@@ -224,6 +224,15 @@ export const CANDIDATE_STOCKS: CandidateStock[] = [
 
   // AI software & services (ai-semiconductor — AI applications)
   {
+    ticker: '4259.T',
+    name: 'エクサウィザーズ',
+    themes: [
+      { themeId: 'ai-semiconductor', benefitType: 'primary', reason: '介護・創薬・行政向けAIソリューションを直接提供。社会課題解決型AIで政策支援の主要ターゲット' },
+    ],
+    sector: 'IT・AI',
+    marketCapTier: 'small',
+  },
+  {
     ticker: '3993.T',
     name: 'PKSHAテクノロジー',
     themes: [
