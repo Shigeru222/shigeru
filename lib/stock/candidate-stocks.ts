@@ -292,7 +292,7 @@ export const CANDIDATE_STOCKS: CandidateStock[] = [
     ticker: '4382.T',
     name: 'HEROZ',
     themes: [
-      { themeId: 'ai-semiconductor', benefitType: 'secondary', reason: 'ゲームAI技術を産業応用。建設・不動産DXへのAIソリューション' },
+      { themeId: 'ai-semiconductor', benefitType: 'primary', reason: '将棋AIを応用した産業AI。建設・金融・不動産へのAI直接提供' },
     ],
     sector: 'IT・AI',
     marketCapTier: 'small',
@@ -301,10 +301,67 @@ export const CANDIDATE_STOCKS: CandidateStock[] = [
     ticker: '4052.T',
     name: 'フォーサイト',
     themes: [
-      { themeId: 'ai-semiconductor', benefitType: 'secondary', reason: 'AI画像解析・エッジAI製品。製造・インフラ向けスマート化ソリューション' },
+      { themeId: 'ai-semiconductor', benefitType: 'primary', reason: 'エッジAI・画像解析AIを製造/インフラに直接導入。AI補助金受益企業' },
     ],
     sector: 'IT・AI',
     marketCapTier: 'small',
+  },
+  {
+    ticker: '2158.T',
+    name: 'FRONTEO',
+    themes: [
+      { themeId: 'ai-semiconductor', benefitType: 'primary', reason: 'AI法律・コンプライアンス解析エンジン。政府・大手企業の調査案件で直接受益' },
+    ],
+    sector: 'IT・AI',
+    marketCapTier: 'small',
+  },
+  {
+    ticker: '3655.T',
+    name: 'ブレインパッド',
+    themes: [
+      { themeId: 'ai-semiconductor', benefitType: 'primary', reason: 'データ分析・AIコンサルで大手企業・官公庁のDX推進を直接支援' },
+    ],
+    sector: 'IT・AI',
+    marketCapTier: 'small',
+  },
+  {
+    ticker: '4483.T',
+    name: 'JMDC',
+    themes: [
+      { themeId: 'ai-semiconductor', benefitType: 'secondary', reason: '医療ビッグデータ解析。AI医療分野のデータ基盤として活用' },
+      { themeId: 'healthcare', benefitType: 'primary', reason: 'レセプト・健診データを活用した医療DX。政府の医療データ利活用政策に直結' },
+    ],
+    sector: 'IT・ヘルスケア',
+    marketCapTier: 'mid',
+  },
+  {
+    ticker: '4684.T',
+    name: 'オービック',
+    themes: [
+      { themeId: 'digital-gov', benefitType: 'primary', reason: '統合業務パッケージ「OBIC7」で中堅企業・行政DXを推進' },
+    ],
+    sector: 'IT・SaaS',
+    marketCapTier: 'large',
+  },
+  {
+    ticker: '4194.T',
+    name: 'Visional',
+    themes: [
+      { themeId: 'digital-gov', benefitType: 'secondary', reason: 'BizReachで人材・採用DX。少子化対策の労働力活用施策に間接貢献' },
+      { themeId: 'childcare', benefitType: 'secondary', reason: '人材マッチングで女性・シニア就労支援' },
+    ],
+    sector: 'IT・HR',
+    marketCapTier: 'mid',
+  },
+  {
+    ticker: '4480.T',
+    name: 'メドレー',
+    themes: [
+      { themeId: 'healthcare', benefitType: 'primary', reason: 'オンライン診療・医療DX。医師求人・医療SaaSで政府医療DX政策に直結' },
+      { themeId: 'digital-gov', benefitType: 'secondary', reason: 'ヘルスケアDXプラットフォーム' },
+    ],
+    sector: 'IT・ヘルスケア',
+    marketCapTier: 'mid',
   },
 
   // ────────────────────────────────────────
