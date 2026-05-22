@@ -1,10 +1,10 @@
 'use client'
 
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import {
   ArrowLeft, Filter, Search, TrendingUp, ChevronRight,
-  Loader2, AlertCircle, Star, BarChart3, Zap, RefreshCw,
+  Loader2, AlertCircle, Star, BarChart3, Zap, RefreshCw, X,
 } from 'lucide-react'
 import { POLICY_THEMES } from '@/lib/stock/policies'
 import { StockScore } from '@/lib/stock/scoring'
@@ -167,9 +167,37 @@ export default function ScreenerPage() {
   const [error, setError]       = useState<string | null>(null)
   const [ran, setRan]           = useState(false)
 
+  // Free search
+  const [searchQuery, setSearchQuery]       = useState('')
+  const [searchResults, setSearchResults]   = useState<StockScore[]>([])
+  const [searchLoading, setSearchLoading]   = useState(false)
+  const [searchError, setSearchError]       = useState<string | null>(null)
+  const [searchRan, setSearchRan]           = useState(false)
+  const searchInputRef = useRef<HTMLInputElement>(null)
+
   const toggleItem = (arr: string[], setArr: (v: string[]) => void, val: string) => {
     setArr(arr.includes(val) ? arr.filter(v => v !== val) : [...arr, val])
   }
+
+  const handleSearch = useCallback(async (q?: string) => {
+    const query = (q ?? searchQuery).trim()
+    if (!query) return
+    setSearchLoading(true)
+    setSearchError(null)
+    setSearchRan(false)
+    try {
+      const res = await fetch(`/api/stock/screener/search?q=${encodeURIComponent(query)}`)
+      if (!res.ok) throw new Error('検索に失敗しました')
+      const data = await res.json()
+      if (data.error) throw new Error(data.error)
+      setSearchResults(data.results ?? [])
+      setSearchRan(true)
+    } catch (e) {
+      setSearchError(e instanceof Error ? e.message : 'エラーが発生しました')
+    } finally {
+      setSearchLoading(false)
+    }
+  }, [searchQuery])
 
   const handleScreener = useCallback(async () => {
     setLoading(true)
@@ -224,8 +252,7 @@ export default function ScreenerPage() {
             <h1 className="text-2xl font-black gradient-text">国策銘柄スクリーナー</h1>
           </div>
           <p className="text-slate-400 text-sm">
-            113銘柄の候補から政策直接性・継続性・財務・市場成長の4軸でスコアリング。
-            条件を設定して「抽出実行」を押すとリアルタイムで財務データを取得・ランキングします。
+            政策直接性・継続性・財務・市場成長の4軸でスコアリング。テーマ条件で候補銘柄を抽出、または任意の銘柄名・ティッカーで東証全銘柄から動的スコアリングが可能です。
           </p>
         </div>
 
@@ -361,6 +388,36 @@ export default function ScreenerPage() {
               </label>
             </div>
 
+            {/* Free stock search */}
+            <div className="glass rounded-xl p-4">
+              <h2 className="text-white font-bold text-sm mb-1 flex items-center gap-2">
+                <Search className="w-4 h-4 text-blue-400" />
+                任意の銘柄を検索
+              </h2>
+              <p className="text-slate-500 text-xs mb-3">銘柄名・ティッカー（例: 4258.T）で東証全銘柄から動的スコアリング</p>
+              <div className="flex gap-2">
+                <input
+                  ref={searchInputRef}
+                  type="text"
+                  value={searchQuery}
+                  onChange={e => setSearchQuery(e.target.value)}
+                  onKeyDown={e => e.key === 'Enter' && handleSearch()}
+                  placeholder="例: エクサウィザーズ、AI、4258.T"
+                  className="flex-1 glass rounded-lg px-3 py-2 text-sm text-white placeholder-slate-600 outline-none focus:border-blue-500/50 border border-white/8 transition-colors min-w-0"
+                />
+                <button
+                  onClick={() => handleSearch()}
+                  disabled={searchLoading || !searchQuery.trim()}
+                  className="btn-secondary px-3 py-2 flex items-center gap-1 text-sm shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  {searchLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
+                </button>
+              </div>
+              {searchError && (
+                <p className="text-red-400 text-xs mt-2">{searchError}</p>
+              )}
+            </div>
+
             {/* Run button */}
             <button
               onClick={handleScreener}
@@ -369,7 +426,7 @@ export default function ScreenerPage() {
             >
               {loading
                 ? <><Loader2 className="w-5 h-5 animate-spin" />抽出中...</>
-                : <><Search className="w-5 h-5" />銘柄を抽出する</>
+                : <><Filter className="w-5 h-5" />銘柄を抽出する</>
               }
             </button>
           </aside>
@@ -412,6 +469,38 @@ export default function ScreenerPage() {
               </div>
             )}
 
+            {/* Free search results */}
+            {searchRan && !searchLoading && (
+              <div className="glass rounded-xl p-4 border border-blue-500/20">
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center gap-2">
+                    <Search className="w-4 h-4 text-blue-400" />
+                    <p className="text-white font-bold text-sm">「{searchQuery}」の検索結果</p>
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/25">動的スコアリング</span>
+                  </div>
+                  <button
+                    onClick={() => { setSearchRan(false); setSearchResults([]); setSearchQuery('') }}
+                    className="text-slate-500 hover:text-white transition-colors"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+                {searchResults.length === 0 ? (
+                  <p className="text-slate-400 text-sm text-center py-4">東証上場銘柄が見つかりませんでした</p>
+                ) : (
+                  <div className="space-y-3">
+                    {searchResults.map(score => (
+                      <StockResultCard
+                        key={score.ticker}
+                        score={score}
+                        onNavigate={ticker => router.push(`/stock/${encodeURIComponent(ticker)}`)}
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* Initial state */}
             {!ran && !loading && !error && (
               <div className="glass rounded-xl p-16 text-center">
@@ -419,7 +508,7 @@ export default function ScreenerPage() {
                 <p className="text-white font-bold mb-2">条件を設定して抽出を実行</p>
                 <p className="text-slate-400 text-sm max-w-sm mx-auto">
                   政策テーマ・受益タイプ・財務条件を組み合わせて、
-                  113銘柄から国策銘柄候補をスコアリング順に抽出します。
+                  東証上場銘柄から国策銘柄候補をスコアリング順に抽出します。
                 </p>
               </div>
             )}

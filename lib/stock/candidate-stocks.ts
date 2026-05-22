@@ -222,6 +222,91 @@ export const CANDIDATE_STOCKS: CandidateStock[] = [
     marketCapTier: 'large',
   },
 
+  // AI software & services (ai-semiconductor — AI applications)
+  {
+    ticker: '3993.T',
+    name: 'PKSHAテクノロジー',
+    themes: [
+      { themeId: 'ai-semiconductor', benefitType: 'primary', reason: 'AI・MLアルゴリズム開発。金融・製造向けAI実装で政府DXにも貢献' },
+    ],
+    sector: 'IT・AI',
+    marketCapTier: 'mid',
+  },
+  {
+    ticker: '4180.T',
+    name: 'Appier Group',
+    themes: [
+      { themeId: 'ai-semiconductor', benefitType: 'secondary', reason: 'マーケティングAI。日本発グローバルAI企業として注目' },
+    ],
+    sector: 'IT・AI',
+    marketCapTier: 'mid',
+  },
+  {
+    ticker: '4488.T',
+    name: 'AI inside',
+    themes: [
+      { themeId: 'ai-semiconductor', benefitType: 'primary', reason: 'AI-OCRで行政・金融のデジタル化を推進。政府DX案件で直接受益' },
+      { themeId: 'digital-gov', benefitType: 'primary', reason: 'AI-OCR導入で行政書類デジタル化を推進' },
+    ],
+    sector: 'IT・AI',
+    marketCapTier: 'small',
+  },
+  {
+    ticker: '4443.T',
+    name: 'Sansan',
+    themes: [
+      { themeId: 'digital-gov', benefitType: 'primary', reason: 'クラウド名刺管理からBtoB DXへ。行政・大手企業のデジタル化需要' },
+      { themeId: 'ai-semiconductor', benefitType: 'secondary', reason: 'AIによるビジネスデータ解析・DX推進' },
+    ],
+    sector: 'IT・SaaS',
+    marketCapTier: 'mid',
+  },
+  {
+    ticker: '3994.T',
+    name: 'マネーフォワード',
+    themes: [
+      { themeId: 'digital-gov', benefitType: 'primary', reason: 'クラウド会計・給与でバックオフィスDX。電子インボイス普及で急拡大' },
+    ],
+    sector: 'IT・フィンテック',
+    marketCapTier: 'mid',
+  },
+  {
+    ticker: '4478.T',
+    name: 'freee',
+    themes: [
+      { themeId: 'digital-gov', benefitType: 'primary', reason: '中小企業向けクラウド会計。行政DX・電子帳簿保存法対応で急拡大' },
+    ],
+    sector: 'IT・SaaS',
+    marketCapTier: 'mid',
+  },
+  {
+    ticker: '4425.T',
+    name: 'Kudan',
+    themes: [
+      { themeId: 'ai-semiconductor', benefitType: 'primary', reason: '自律移動AIの基幹技術（SLAM）。自動運転・ロボティクスへの応用' },
+    ],
+    sector: 'IT・AI',
+    marketCapTier: 'small',
+  },
+  {
+    ticker: '4382.T',
+    name: 'HEROZ',
+    themes: [
+      { themeId: 'ai-semiconductor', benefitType: 'secondary', reason: 'ゲームAI技術を産業応用。建設・不動産DXへのAIソリューション' },
+    ],
+    sector: 'IT・AI',
+    marketCapTier: 'small',
+  },
+  {
+    ticker: '4052.T',
+    name: 'フォーサイト',
+    themes: [
+      { themeId: 'ai-semiconductor', benefitType: 'secondary', reason: 'AI画像解析・エッジAI製品。製造・インフラ向けスマート化ソリューション' },
+    ],
+    sector: 'IT・AI',
+    marketCapTier: 'small',
+  },
+
   // ────────────────────────────────────────
   // GX（グリーン・トランスフォーメーション）(gx)
   // ────────────────────────────────────────
