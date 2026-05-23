@@ -105,18 +105,18 @@ export default function PolicyHistoryPage() {
                 <Calendar className="w-6 h-6 text-blue-400" />
               </div>
               <h1 className="text-3xl font-black">
-                <span className="gradient-text">骨太の方針 20年史</span>
+                <span className="gradient-text">骨太の方針 25年史</span>
               </h1>
             </div>
             <p className="text-slate-400 text-lg leading-relaxed">
-              2001〜2024年の骨太の方針（経済財政運営と改革の基本方針）における政策テーマの変遷を可視化。
+              2001〜2026年の骨太の方針（経済財政運営と改革の基本方針）における政策テーマの変遷を可視化。
               <br />
-              20年にわたる政策の継続性・強度・モメンタムを分析し、将来の国策銘柄を見極める土台とします。
+              高市政権の「日本成長戦略」を含む25年間の政策継続性・強度・モメンタムを分析し、将来の国策銘柄を見極める土台とします。
             </p>
             <div className="mt-4 flex flex-wrap gap-3 text-sm text-slate-400">
-              <span className="glass rounded-lg px-3 py-1">対象期間: 2001〜2024年（24年分）</span>
+              <span className="glass rounded-lg px-3 py-1">対象期間: 2001〜2026年（26年分）</span>
               <span className="glass rounded-lg px-3 py-1">政策テーマ: 8分野</span>
-              <span className="glass rounded-lg px-3 py-1">内閣: 小泉〜石破</span>
+              <span className="glass rounded-lg px-3 py-1">内閣: 小泉〜高市</span>
             </div>
           </div>
         </div>
@@ -192,7 +192,7 @@ export default function PolicyHistoryPage() {
         <div>
           <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
             <Flame className="w-5 h-5 text-orange-400" />
-            政策優先度ヒートマップ（2001〜2024年）
+            政策優先度ヒートマップ（2001〜2026年）
           </h2>
           <div className="glass rounded-xl p-4 overflow-x-auto">
             <table className="w-full text-xs min-w-[700px]">
