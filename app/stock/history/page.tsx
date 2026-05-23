@@ -7,6 +7,7 @@ import { AnnualPolicyEntry } from '@/lib/stock/historical-policies'
 import { PolicyContinuity } from '@/lib/stock/types'
 import { POLICY_THEMES } from '@/lib/stock/policies'
 import { MARKET_RESEARCH, MarketResearch } from '@/lib/stock/market-research'
+import { MARKET_KEYWORDS, KeywordCompany } from '@/lib/stock/market-keywords'
 
 const THEME_COLOR_MAP: Record<string, string> = {
   'ai-semiconductor': 'blue',
@@ -57,6 +58,7 @@ export default function PolicyHistoryPage() {
   const [loading, setLoading] = useState(true)
   const [selectedTheme, setSelectedTheme] = useState<string | null>(null)
   const [expandedYear, setExpandedYear] = useState<number | null>(null)
+  const [expandedTheme, setExpandedTheme] = useState<string | null>(null)
 
   useEffect(() => {
     fetch('/api/stock/policy-history')
@@ -368,24 +370,53 @@ export default function PolicyHistoryPage() {
                           const color = THEME_COLOR_MAP[themeId] || 'blue'
                           const colors = COLOR_CLASSES[color]
                           const pConfig = PRIORITY_CONFIG[presence.priority]
-                          return (
-                            <div key={themeId} className={`rounded-lg p-3 ${colors.bg} border ${colors.border}`}>
+                          const is2026 = policy.year === 2026
+                          const isThemeExpanded = expandedTheme === themeId
+                          const cardBody = (
+                            <>
                               <div className="flex items-center justify-between mb-1">
                                 <span className="text-sm font-medium text-white">
                                   {theme.icon} {theme.title}
                                 </span>
-                                <span className="text-xs px-2 py-0.5 rounded-full" style={{
-                                  backgroundColor: `${pConfig.color}30`,
-                                  color: pConfig.color,
-                                }}>
-                                  {pConfig.label}
-                                </span>
+                                <div className="flex items-center gap-1.5">
+                                  <span className="text-xs px-2 py-0.5 rounded-full" style={{
+                                    backgroundColor: `${pConfig.color}30`,
+                                    color: pConfig.color,
+                                  }}>
+                                    {pConfig.label}
+                                  </span>
+                                  {is2026 && (isThemeExpanded
+                                    ? <ChevronUp className="w-3.5 h-3.5 text-slate-400" />
+                                    : <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+                                  )}
+                                </div>
                               </div>
                               <p className="text-xs text-slate-400 leading-relaxed">{presence.description}</p>
                               {presence.budgetTrend !== 'na' && (
                                 <div className="mt-1">
                                   <BudgetTrendBadge trend={presence.budgetTrend} />
                                 </div>
+                              )}
+                            </>
+                          )
+                          return (
+                            <div key={themeId} className={`rounded-lg border ${colors.border} overflow-hidden`}>
+                              {is2026 ? (
+                                <button
+                                  className={`w-full text-left p-3 ${colors.bg} hover:bg-white/5 transition-colors`}
+                                  onClick={() => setExpandedTheme(isThemeExpanded ? null : themeId)}
+                                >
+                                  {cardBody}
+                                </button>
+                              ) : (
+                                <div className={`p-3 ${colors.bg}`}>{cardBody}</div>
+                              )}
+                              {is2026 && isThemeExpanded && (
+                                <CompanySubPanel
+                                  themeId={themeId}
+                                  colors={colors}
+                                  onSelect={(ticker) => router.push(`/stock?q=${ticker}`)}
+                                />
                               )}
                             </div>
                           )
@@ -423,6 +454,84 @@ export default function PolicyHistoryPage() {
 
       </div>
     </main>
+  )
+}
+
+const POLICY_TO_KEYWORD_THEME: Record<string, string> = {
+  'defense': 'defense-security',
+}
+
+function getCompaniesForTheme(policyThemeId: string): { company: KeywordCompany; keywords: string[] }[] {
+  const keywordThemeId = POLICY_TO_KEYWORD_THEME[policyThemeId] ?? policyThemeId
+  const matchingKeywords = MARKET_KEYWORDS.filter(k => k.themeId === keywordThemeId)
+  const companyMap = new Map<string, { company: KeywordCompany; keywords: string[] }>()
+  for (const kw of matchingKeywords) {
+    for (const company of kw.companies) {
+      if (companyMap.has(company.ticker)) {
+        const entry = companyMap.get(company.ticker)!
+        if (company.relevance === 'core') entry.company = { ...entry.company, relevance: 'core' }
+        if (!entry.keywords.includes(kw.keyword)) entry.keywords.push(kw.keyword)
+      } else {
+        companyMap.set(company.ticker, { company: { ...company }, keywords: [kw.keyword] })
+      }
+    }
+  }
+  return [...companyMap.values()].sort((a, b) => {
+    if (a.company.relevance === 'core' && b.company.relevance !== 'core') return -1
+    if (b.company.relevance === 'core' && a.company.relevance !== 'core') return 1
+    return 0
+  })
+}
+
+function CompanySubPanel({
+  themeId,
+  colors,
+  onSelect,
+}: {
+  themeId: string
+  colors: { bg: string; border: string; text: string; badge: string }
+  onSelect: (ticker: string) => void
+}) {
+  const entries = getCompaniesForTheme(themeId)
+  return (
+    <div className="px-3 pb-3 pt-2 border-t border-white/10 bg-black/30">
+      <p className="text-xs text-slate-500 mb-2">主要プレーヤー・関連ベンチャー（タップで銘柄検索）</p>
+      {entries.length === 0 ? (
+        <p className="text-xs text-slate-600">このテーマの銘柄データはまだ登録されていません</p>
+      ) : (
+        <div className="space-y-1.5">
+          {entries.map(({ company, keywords }) => (
+            <button
+              key={company.ticker}
+              className="w-full text-left flex items-start gap-2 py-1.5 px-2 rounded-lg hover:bg-white/5 transition-colors group"
+              onClick={() => onSelect(company.ticker)}
+            >
+              <span className="font-mono text-xs text-blue-400 shrink-0 pt-0.5 w-14">{company.ticker}</span>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className="text-xs text-white font-medium group-hover:text-blue-300 transition-colors">
+                    {company.name}
+                  </span>
+                  <span className={`text-xs px-1.5 py-0.5 rounded ${
+                    company.relevance === 'core'
+                      ? 'bg-emerald-400/20 text-emerald-400'
+                      : 'bg-slate-400/20 text-slate-400'
+                  }`}>
+                    {company.relevance === 'core' ? 'コア' : '関連'}
+                  </span>
+                </div>
+                <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">{company.reason}</p>
+                <div className="flex flex-wrap gap-1 mt-1">
+                  {keywords.map(kw => (
+                    <span key={kw} className={`text-xs px-1.5 py-0.5 rounded-full ${colors.badge}`}>{kw}</span>
+                  ))}
+                </div>
+              </div>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
   )
 }
 
