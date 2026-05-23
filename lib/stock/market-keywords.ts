@@ -4,6 +4,10 @@ export type KeywordCategory =
   | '産業・製造・防衛'
   | '医療・バイオ'
   | '社会・生活'
+  | '農業・食・海洋'
+  | 'インフラ・建設・物流'
+  | '金融・経済安全保障'
+  | '環境・循環・素材'
 
 export interface KeywordCompany {
   ticker: string
@@ -528,6 +532,256 @@ export const MARKET_KEYWORDS: MarketKeyword[] = [
       { ticker: '7013.T', name: 'IHI',                reason: 'メタネーション装置・アンモニア合成設備製造',           relevance: 'supporting' },
     ],
   },
+
+  // ── 農業・食・海洋 ────────────────────────────────────────────────────────────
+  {
+    id: 'smart-agriculture',
+    keyword: 'スマート農業・農業DX',
+    category: '農業・食・海洋',
+    themeId: 'gx',
+    description: 'GPS農機・ドローン農薬散布・データ農業による生産性向上',
+    policyBasis: 'スマート農業推進法（2024年成立）・農業経営基盤強化促進法改正',
+    companies: [
+      { ticker: '6301.T', name: 'コマツ',              reason: '農業機械・スマート農機の自動化・ICT化推進',            relevance: 'core' },
+      { ticker: '6326.T', name: 'クボタ',              reason: '自動運転農機・農業データプラットフォーム展開',          relevance: 'core' },
+      { ticker: '7272.T', name: 'ヤマハ発動機',        reason: '農薬散布ドローン・農業用無人ヘリの草分け',            relevance: 'core' },
+      { ticker: '4739.T', name: 'CTC（伊藤忠テクノ）', reason: '農業IoTソリューション・センサーデータ活用',           relevance: 'supporting' },
+      { ticker: '2282.T', name: '日本ハム',            reason: 'スマート畜産・データ飼育管理で食料安定供給',          relevance: 'supporting' },
+    ],
+  },
+  {
+    id: 'marine-aquaculture',
+    keyword: '海洋養殖・水産業強化',
+    category: '農業・食・海洋',
+    themeId: 'shipbuilding',
+    description: '陸上・沖合養殖の拡大、水産資源管理のDX・スマート化',
+    policyBasis: '水産業振興基本計画・海業振興法（2023年成立）・養殖業成長産業化戦略',
+    companies: [
+      { ticker: '1332.T', name: '日本水産',            reason: '養殖事業拡大・水産加工DX・サーモン国内養殖',          relevance: 'core' },
+      { ticker: '1333.T', name: 'マルハニチロ',        reason: '養殖・水産資源管理・海外漁業権拡大',                  relevance: 'core' },
+      { ticker: '6232.T', name: 'ACSL',               reason: 'ドローンによる養殖場監視・水中調査活用',              relevance: 'supporting' },
+      { ticker: '6326.T', name: 'クボタ',              reason: '水産養殖向け水質センサー・IoT管理',                   relevance: 'supporting' },
+    ],
+  },
+  {
+    id: 'food-export',
+    keyword: '農産物輸出・フードバリューチェーン',
+    category: '農業・食・海洋',
+    themeId: 'tourism',
+    description: '日本食材・加工食品の海外展開、GFP農林水産物輸出体制整備',
+    policyBasis: '農林水産物・食品輸出額5兆円目標（2030年）・GFP体制拡充',
+    companies: [
+      { ticker: '2897.T', name: '日清食品HD',          reason: '海外展開加速・アジア向けインスタント食品輸出',         relevance: 'core' },
+      { ticker: '2269.T', name: '明治HD',              reason: '乳製品・菓子の海外輸出拡大・アジア市場開拓',          relevance: 'core' },
+      { ticker: '2914.T', name: 'JT',                  reason: '農産物輸出関連・海外食品ブランド展開',               relevance: 'supporting' },
+      { ticker: '8058.T', name: '三菱商事',            reason: '農産物輸出商社機能・フードバリューチェーン構築',       relevance: 'supporting' },
+    ],
+  },
+  {
+    id: 'forestry-dx',
+    keyword: '林業DX・木材産業',
+    category: '農業・食・海洋',
+    themeId: 'gx',
+    description: '国産木材活用・木造建築推進・林業ICT化による資源循環',
+    policyBasis: '林業・木材産業グリーン成長実現戦略・脱炭素先行地域での木材活用',
+    companies: [
+      { ticker: '1911.T', name: '住友林業',            reason: '国産木材活用・木造建築・林業DXの総合企業',            relevance: 'core' },
+      { ticker: '1925.T', name: '大和ハウス工業',      reason: '木造住宅拡大・ZEH・サプライチェーン整備',            relevance: 'core' },
+      { ticker: '7911.T', name: 'TOPPAN HD',           reason: '木質材料・バイオマス素材の機能化製品',               relevance: 'supporting' },
+    ],
+  },
+
+  // ── インフラ・建設・物流 ──────────────────────────────────────────────────────
+  {
+    id: 'construction-dx',
+    keyword: '建設DX・BIM/CIM',
+    category: 'インフラ・建設・物流',
+    themeId: 'digital-gov',
+    description: '3D設計（BIM/CIM）の義務化、建設現場の自動化・デジタル管理',
+    policyBasis: '国土交通省BIM/CIM義務化（2025年〜）・建設業DX推進プラン',
+    companies: [
+      { ticker: '9613.T', name: 'NTTデータ',           reason: '建設BIM/CIMシステム・スマートコンストラクション',      relevance: 'core' },
+      { ticker: '4840.T', name: 'トレンドマイクロ',    reason: '建設IoT・現場セキュリティ管理',                      relevance: 'supporting' },
+      { ticker: '1803.T', name: '清水建設',            reason: 'BIM活用・建設ロボット・スマート施工先進企業',         relevance: 'core' },
+      { ticker: '1802.T', name: '大林組',              reason: 'AIドローン点検・建設DX・無人化施工',                 relevance: 'core' },
+      { ticker: '1801.T', name: '大成建設',            reason: 'BIM統合管理・建設現場自動化技術',                    relevance: 'core' },
+      { ticker: '6301.T', name: 'コマツ',              reason: 'ICT建機・スマートコンストラクション世界展開',          relevance: 'core' },
+    ],
+  },
+  {
+    id: 'logistics-dx',
+    keyword: '物流DX・自動化倉庫',
+    category: 'インフラ・建設・物流',
+    themeId: 'digital-gov',
+    description: '2024年問題対応、物流センター自動化・配送最適化・ラストマイル',
+    policyBasis: '物流革新に向けた政策パッケージ（2023年）・流通業務効率化促進法改正',
+    companies: [
+      { ticker: '6367.T', name: 'ダイキン工業',        reason: '物流倉庫向け冷凍・空調の省エネ自動化',               relevance: 'supporting' },
+      { ticker: '6506.T', name: '安川電機',            reason: '物流ロボット・ピッキング自動化システム',              relevance: 'core' },
+      { ticker: '6954.T', name: 'ファナック',          reason: '産業ロボット・倉庫自動化ソリューション',              relevance: 'core' },
+      { ticker: '9064.T', name: 'ヤマトHD',            reason: '物流DX・宅配自動化・ラストマイル効率化',             relevance: 'core' },
+      { ticker: '9065.T', name: '山九',                reason: '物流プラットフォーム・産業物流DX',                   relevance: 'supporting' },
+      { ticker: '4755.T', name: '楽天グループ',        reason: 'ドローン配送・物流データプラットフォーム',            relevance: 'supporting' },
+    ],
+  },
+  {
+    id: 'water-infrastructure',
+    keyword: '水インフラ・上下水道強靱化',
+    category: 'インフラ・建設・物流',
+    themeId: 'digital-gov',
+    description: '老朽化する上下水道の更新・IoT監視・広域化・民間活用',
+    policyBasis: '水循環基本計画・上下水道法改正（広域化・民間活用）2030年代更新ピーク',
+    companies: [
+      { ticker: '6370.T', name: '栗田工業',            reason: '水処理装置・産業用水管理・IoT水質監視',              relevance: 'core' },
+      { ticker: '6361.T', name: '荏原製作所',          reason: 'ポンプ・水処理機器の国内最大手',                     relevance: 'core' },
+      { ticker: '5333.T', name: '日本碍子',            reason: '水処理フィルター・セラミック膜モジュール',            relevance: 'core' },
+      { ticker: '1803.T', name: '清水建設',            reason: '上下水道インフラ更新・老朽管路改修',                 relevance: 'supporting' },
+      { ticker: '9432.T', name: 'NTT',                reason: 'IoT水道管監視・漏水検知スマートメーター',             relevance: 'supporting' },
+    ],
+  },
+  {
+    id: 'housing-renovation',
+    keyword: '空き家対策・住宅リノベーション',
+    category: 'インフラ・建設・物流',
+    themeId: 'digital-gov',
+    description: '空き家900万戸問題、中古住宅流通・リノベ促進・不動産DX',
+    policyBasis: '空き家特措法大改正（2023年）・住宅リノベーション推進協議会・不動産DX',
+    companies: [
+      { ticker: '3569.T', name: 'セキスイハイム',      reason: 'リノベ事業・ZEH改修・中古住宅再生',                  relevance: 'core' },
+      { ticker: '1925.T', name: '大和ハウス工業',      reason: '空き家活用・賃貸管理DX・リノベ住宅',                 relevance: 'core' },
+      { ticker: '3289.T', name: '東急不動産HD',        reason: '中古マンション再生・リノベ流通プラットフォーム',      relevance: 'core' },
+      { ticker: '2120.T', name: 'LIFULL',             reason: '不動産ポータル・空き家バンク・住宅DX',              relevance: 'core' },
+      { ticker: '3627.T', name: 'ネクスト',            reason: '不動産DX・中古住宅マッチング',                      relevance: 'supporting' },
+    ],
+  },
+
+  // ── 金融・経済安全保障 ────────────────────────────────────────────────────────
+  {
+    id: 'gx-finance',
+    keyword: 'GX金融・グリーンボンド',
+    category: '金融・経済安全保障',
+    themeId: 'gx',
+    description: 'GX経済移行債・グリーンボンド・トランジションファイナンス',
+    policyBasis: 'GX経済移行債20兆円発行（2023年〜）・GXリーグ・ESG情報開示義務化',
+    companies: [
+      { ticker: '8306.T', name: '三菱UFJ FG',         reason: 'グリーンボンド引受・ESGファイナンス国内最大手',        relevance: 'core' },
+      { ticker: '8316.T', name: '三井住友FG',          reason: 'トランジションファイナンス・GX関連融資拡大',          relevance: 'core' },
+      { ticker: '8411.T', name: 'みずほFG',            reason: 'サステナビリティ債・GX支援融資',                    relevance: 'core' },
+      { ticker: '8591.T', name: 'オリックス',          reason: '再エネ投資・GXプロジェクトファイナンス',              relevance: 'core' },
+      { ticker: '8604.T', name: '野村HD',              reason: 'グリーンボンド引受・ESGインデックス商品',            relevance: 'supporting' },
+    ],
+  },
+  {
+    id: 'fintech-digital-yen',
+    keyword: 'デジタル円・FinTech決済',
+    category: '金融・経済安全保障',
+    themeId: 'digital-gov',
+    description: '日銀デジタル円実証・キャッシュレス80%目標・オープンバンキング',
+    policyBasis: '日銀デジタル円パイロット実験（2023年〜）・キャッシュレス推進法',
+    companies: [
+      { ticker: '3994.T', name: 'マネーフォワード',    reason: 'オープンバンキングAPI・家計・企業DX決済基盤',         relevance: 'core' },
+      { ticker: '4478.T', name: 'freee',              reason: 'キャッシュレス・電子決済対応クラウド会計',            relevance: 'core' },
+      { ticker: '4443.T', name: 'Sansan',             reason: '電子契約・請求書のデジタル化推進',                   relevance: 'core' },
+      { ticker: '3769.T', name: 'GMOペイメントGW',    reason: '決済インフラ・デジタル通貨技術開発',                 relevance: 'core' },
+      { ticker: '4385.T', name: 'メルカリ',            reason: 'メルペイ・デジタル決済・資産運用DX',                relevance: 'supporting' },
+      { ticker: '8306.T', name: '三菱UFJ FG',         reason: 'デジタル通貨（Progmat）・銀行DX',                   relevance: 'supporting' },
+    ],
+  },
+  {
+    id: 'supply-chain-security',
+    keyword: 'サプライチェーン強靱化・重要物資',
+    category: '金融・経済安全保障',
+    themeId: 'economic-security',
+    description: '特定重要物資12品目の国内確保、調達先多元化・備蓄支援',
+    policyBasis: '経済安全保障推進法（2022年）・特定重要物資確保支援・半導体等備蓄補助',
+    companies: [
+      { ticker: '8001.T', name: '伊藤忠商事',          reason: '希少資源調達・サプライチェーン多元化商社機能',         relevance: 'core' },
+      { ticker: '8031.T', name: '三井物産',            reason: '重要鉱物・LNG・食料の安定調達ネットワーク',          relevance: 'core' },
+      { ticker: '5713.T', name: '住友金属鉱山',        reason: '国内製錬・ニッケル・コバルト等重要鉱物確保',          relevance: 'core' },
+      { ticker: '3436.T', name: 'SUMCO',              reason: '半導体シリコンウェーハ国内供給の中核企業',            relevance: 'core' },
+      { ticker: '4063.T', name: '信越化学工業',        reason: '半導体素材・塩ビ国内製造の経済安保貢献',             relevance: 'supporting' },
+    ],
+  },
+  {
+    id: 'undersea-cable-security',
+    keyword: '経済安保・海底ケーブル・宇宙',
+    category: '金融・経済安全保障',
+    themeId: 'economic-security',
+    description: '海底通信ケーブル保全・衛星通信代替・宇宙安全保障',
+    policyBasis: '経済安全保障推進法・重要インフラ保護・宇宙安全保障戦略（2022年）',
+    companies: [
+      { ticker: '9432.T', name: 'NTT',                reason: '海底ケーブル敷設・保守・国際通信インフラ',            relevance: 'core' },
+      { ticker: '5803.T', name: '住友電工',            reason: '海底ケーブル製造・光ファイバー国内生産',              relevance: 'core' },
+      { ticker: '6701.T', name: 'NEC',                reason: '海底ケーブルシステム・衛星通信端末製造',              relevance: 'core' },
+      { ticker: '7011.T', name: '三菱重工業',          reason: '宇宙安全保障・防衛衛星・ミサイル防衛',               relevance: 'supporting' },
+      { ticker: '9348.T', name: 'ispace',             reason: '宇宙利用・月面資源安全保障への貢献',                  relevance: 'supporting' },
+    ],
+  },
+
+  // ── 環境・循環・素材 ──────────────────────────────────────────────────────────
+  {
+    id: 'ccus-carbon-recycle',
+    keyword: 'CCUS・カーボンリサイクル',
+    category: '環境・循環・素材',
+    themeId: 'gx',
+    description: 'CO₂回収・貯留・利用（CCUS）。排出産業の脱炭素化に不可欠な技術',
+    policyBasis: 'CCS事業法（2024年成立）・カーボンリサイクル技術ロードマップ・GI基金',
+    companies: [
+      { ticker: '1963.T', name: '日揮HD',              reason: 'CCSプラント設計・CO₂回収設備EPC最大手',              relevance: 'core' },
+      { ticker: '1605.T', name: 'INPEX',              reason: 'CCS付きガス田・海底CO₂貯留プロジェクト',             relevance: 'core' },
+      { ticker: '5019.T', name: '出光興産',            reason: 'CCS・CO₂有効利用・脱炭素燃料転換',                  relevance: 'core' },
+      { ticker: '7011.T', name: '三菱重工業',          reason: 'CO₂回収装置（KM CDR Process）の国際展開',           relevance: 'core' },
+      { ticker: '4188.T', name: '三菱ケミカルG',       reason: 'CO₂からの合成燃料・化学品製造触媒研究',              relevance: 'supporting' },
+      { ticker: '7013.T', name: 'IHI',                reason: 'CO₂直接空気回収（DAC）装置研究開発',                 relevance: 'supporting' },
+    ],
+  },
+  {
+    id: 'circular-economy',
+    keyword: 'サーキュラーエコノミー・廃棄物DX',
+    category: '環境・循環・素材',
+    themeId: 'gx',
+    description: '廃棄物の資源化・リサイクルDX・プラスチック資源循環',
+    policyBasis: 'プラスチック資源循環法・循環経済推進法（2025年施行予定）',
+    companies: [
+      { ticker: '6366.T', name: '千代田化工建設',      reason: '廃プラ化学リサイクル・廃棄物→燃料変換設備',          relevance: 'core' },
+      { ticker: '5334.T', name: '日本特殊陶業',        reason: 'セラミック廃熱回収・産業廃棄物ゼロ素材',             relevance: 'supporting' },
+      { ticker: '4042.T', name: '東ソー',              reason: '廃プラ再生触媒・塩ビリサイクル技術',                 relevance: 'core' },
+      { ticker: '4901.T', name: '富士フイルムHD',      reason: '廃フィルム・電子廃棄物のリサイクル',                 relevance: 'supporting' },
+      { ticker: '5401.T', name: '日本製鉄',            reason: 'スクラップ電炉化・鉄スクラップ循環利用拡大',         relevance: 'core' },
+    ],
+  },
+  {
+    id: 'advanced-materials',
+    keyword: '先端素材・次世代材料',
+    category: '環境・循環・素材',
+    themeId: 'economic-security',
+    description: 'CNF・炭素繊維・高機能セラミック・半導体素材の国内製造強化',
+    policyBasis: 'ナノテク・素材イノベーション推進戦略・経済安保（素材サプライチェーン）',
+    companies: [
+      { ticker: '3405.T', name: '東レ',               reason: '炭素繊維（トレカ）世界シェア1位・次世代素材',          relevance: 'core' },
+      { ticker: '4063.T', name: '信越化学工業',        reason: '半導体シリコン・高機能性ポリマー素材',               relevance: 'core' },
+      { ticker: '5333.T', name: '日本碍子',            reason: '高機能セラミック・EV用電池素材・フィルター',          relevance: 'core' },
+      { ticker: '5334.T', name: '日本特殊陶業',        reason: 'セラミックパッケージ・スパークプラグ代替素材',        relevance: 'core' },
+      { ticker: '4631.T', name: 'DIC',                reason: '機能性顔料・電子材料用特殊素材',                    relevance: 'supporting' },
+      { ticker: '4185.T', name: 'JSR',                reason: '半導体フォトレジスト・先端電子材料',                  relevance: 'core' },
+    ],
+  },
+  {
+    id: 'ammonia-next-fuel',
+    keyword: 'アンモニア・次世代燃料',
+    category: '環境・循環・素材',
+    themeId: 'gx',
+    description: 'アンモニア発電混焼・SAF（持続可能航空燃料）・e-methane以外の次世代燃料',
+    policyBasis: 'アンモニア産業戦略（2023年）・SAF導入促進法・GI基金アンモニア分野',
+    companies: [
+      { ticker: '7013.T', name: 'IHI',                reason: 'アンモニア専焼バーナー・混焼発電装置の国内先頭',       relevance: 'core' },
+      { ticker: '4004.T', name: '昭和電工（レゾナック）', reason: 'グリーンアンモニア製造・水素・アンモニア統合',     relevance: 'core' },
+      { ticker: '9101.T', name: '日本郵船',            reason: 'アンモニア燃料船・SAF活用の海運脱炭素',              relevance: 'core' },
+      { ticker: '9107.T', name: '川崎汽船',            reason: 'アンモニア・液化水素輸送船の開発・運航',             relevance: 'core' },
+      { ticker: '5401.T', name: '日本製鉄',            reason: '水素・アンモニア還元製鉄プロセス研究',               relevance: 'supporting' },
+      { ticker: '1963.T', name: '日揮HD',              reason: 'グリーンアンモニア製造プラント設計・EPC',            relevance: 'supporting' },
+    ],
+  },
 ]
 
 // ── Helpers ─────────────────────────────────────────────────────────────────
@@ -538,6 +792,10 @@ export const KEYWORD_CATEGORIES: KeywordCategory[] = [
   '産業・製造・防衛',
   '医療・バイオ',
   '社会・生活',
+  '農業・食・海洋',
+  'インフラ・建設・物流',
+  '金融・経済安全保障',
+  '環境・循環・素材',
 ]
 
 export function getKeywordsByCategory(category: KeywordCategory): MarketKeyword[] {
