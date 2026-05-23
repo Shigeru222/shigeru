@@ -245,11 +245,20 @@ export default function ScreenerPage() {
         </button>
 
         <div className="glass rounded-2xl p-6 mb-6">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="p-2 bg-blue-400/10 rounded-xl">
-              <Filter className="w-6 h-6 text-blue-400" />
+          <div className="flex items-start justify-between gap-4 mb-2">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-blue-400/10 rounded-xl">
+                <Filter className="w-6 h-6 text-blue-400" />
+              </div>
+              <h1 className="text-2xl font-black gradient-text">国策銘柄スクリーナー</h1>
             </div>
-            <h1 className="text-2xl font-black gradient-text">国策銘柄スクリーナー</h1>
+            <button
+              onClick={() => router.push('/stock/screener2')}
+              className="shrink-0 flex items-center gap-1.5 text-xs px-3 py-2 rounded-xl border border-purple-500/30 bg-purple-500/10 text-purple-300 hover:bg-purple-500/20 transition-colors"
+            >
+              <TrendingUp className="w-3.5 h-3.5" />
+              事業キーワード検索
+            </button>
           </div>
           <p className="text-slate-400 text-sm">
             政策直接性・継続性・財務・市場成長の4軸でスコアリング。テーマ条件で候補銘柄を抽出、または任意の銘柄名・ティッカーで東証全銘柄から動的スコアリングが可能です。
