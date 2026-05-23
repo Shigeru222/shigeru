@@ -3,7 +3,7 @@
 import { useState, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import {
-  ArrowLeft, Search, Loader2, ChevronRight, X, Tag, TrendingUp,
+  ArrowLeft, Search, Loader2, ChevronRight, X, Tag, TrendingUp, Zap,
 } from 'lucide-react'
 import { MARKET_KEYWORDS, KEYWORD_CATEGORIES, KeywordCategory } from '@/lib/stock/market-keywords'
 import { Screener2Result } from '@/app/api/stock/screener2/route'
@@ -135,6 +135,10 @@ export default function Screener2Page() {
   const [error, setError] = useState<string | null>(null)
   const [searched, setSearched] = useState(false)
 
+  // Result filters
+  const [coreOnly, setCoreOnly] = useState(false)
+  const [maxMarketCap, setMaxMarketCap] = useState<number | null>(null)
+
   const toggleKeyword = useCallback((id: string) => {
     setSelectedIds(prev => {
       const next = new Set(prev)
@@ -180,6 +184,20 @@ export default function Screener2Page() {
   const keywordsInCategory = MARKET_KEYWORDS.filter(k => k.category === activeCategory)
   const catColor = CATEGORY_COLOR[activeCategory]
   const selectedInCategory = keywordsInCategory.filter(k => selectedIds.has(k.id)).length
+
+  // Apply client-side filters
+  const filteredResults = results.filter(r => {
+    if (coreOnly && r.relevance !== 'core') return false
+    if (maxMarketCap !== null && r.marketCap !== null && r.marketCap > maxMarketCap) return false
+    return true
+  })
+
+  const CAP_OPTIONS: { label: string; value: number | null }[] = [
+    { label: '制限なし', value: null },
+    { label: '〜1兆円', value: 1e12 },
+    { label: '〜3000億', value: 3e11 },
+    { label: '〜1000億', value: 1e11 },
+  ]
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white">
@@ -350,14 +368,69 @@ export default function Screener2Page() {
 
           {searched && !loading && !error && (
             <>
-              <div className="flex items-center justify-between mb-4">
+              {/* Filter bar */}
+              <div className="glass rounded-2xl p-4 border border-white/8 mb-4 space-y-3">
+                <button
+                  onClick={() => { setCoreOnly(true); setMaxMarketCap(3e11) }}
+                  className={`w-full flex items-center justify-center gap-2 py-2 rounded-xl border text-sm font-semibold transition-all ${
+                    coreOnly && maxMarketCap === 3e11
+                      ? 'bg-yellow-500/25 border-yellow-400 text-yellow-200 shadow-[0_0_12px_rgba(234,179,8,0.3)]'
+                      : 'bg-yellow-500/8 border-yellow-500/25 text-yellow-400 hover:bg-yellow-500/15'
+                  }`}
+                >
+                  <Zap size={15} />
+                  穴株モード（コア銘柄 ＋ 時価総額〜3000億）
+                </button>
+
+                <div className="flex flex-wrap gap-x-6 gap-y-3">
+                  {/* Core only toggle */}
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => setCoreOnly(v => !v)}
+                      className={`w-10 h-5 rounded-full border transition-all relative ${
+                        coreOnly ? 'bg-emerald-500 border-emerald-400' : 'bg-white/10 border-white/20'
+                      }`}
+                    >
+                      <span className={`absolute top-0.5 w-4 h-4 rounded-full bg-white transition-all ${coreOnly ? 'left-5' : 'left-0.5'}`} />
+                    </button>
+                    <span className="text-xs text-slate-300">
+                      コア銘柄のみ
+                      <span className="text-slate-500 ml-1">（専業・主力事業）</span>
+                    </span>
+                  </div>
+
+                  {/* Market cap filter */}
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-xs text-slate-500">時価総額</span>
+                    {CAP_OPTIONS.map(opt => (
+                      <button
+                        key={String(opt.value)}
+                        onClick={() => setMaxMarketCap(opt.value)}
+                        className={`text-xs px-2.5 py-1 rounded-lg border transition-all ${
+                          maxMarketCap === opt.value
+                            ? 'bg-blue-500/30 border-blue-400 text-blue-200'
+                            : 'bg-white/5 border-white/10 text-slate-400 hover:bg-white/10'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Results header */}
+              <div className="flex items-center justify-between mb-3">
                 <div>
                   <h2 className="text-white font-bold text-lg">
-                    {results.length === 0 ? '銘柄が見つかりません' : `${results.length}銘柄ヒット`}
+                    {filteredResults.length === 0 ? '条件に合う銘柄なし' : `${filteredResults.length}銘柄`}
+                    {filteredResults.length !== results.length && (
+                      <span className="text-slate-500 text-sm font-normal ml-2">（全{results.length}件から絞り込み）</span>
+                    )}
                   </h2>
                   <p className="text-slate-500 text-xs mt-0.5">
-                    {results.filter(r => r.relevance === 'core').length}コア銘柄 ·
-                    {' '}{results.filter(r => r.relevance === 'supporting').length}関連銘柄
+                    {filteredResults.filter(r => r.relevance === 'core').length}コア ·{' '}
+                    {filteredResults.filter(r => r.relevance === 'supporting').length}関連
                     · コア → 複数キーワード → 時価総額順
                   </p>
                 </div>
@@ -369,13 +442,15 @@ export default function Screener2Page() {
                 </button>
               </div>
 
-              {results.length === 0 ? (
+              {filteredResults.length === 0 ? (
                 <div className="glass rounded-2xl p-8 border border-white/5 text-center text-slate-500 text-sm">
-                  選択したキーワードに一致する銘柄が登録されていません
+                  {results.length === 0
+                    ? '選択したキーワードに一致する銘柄が登録されていません'
+                    : 'フィルター条件に合う銘柄がありません。条件を緩めてください。'}
                 </div>
               ) : (
                 <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
-                  {results.map(r => (
+                  {filteredResults.map(r => (
                     <ResultCard
                       key={r.ticker}
                       result={r}
