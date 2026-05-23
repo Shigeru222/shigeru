@@ -22,19 +22,27 @@ function fmtBig(n: number | null): string {
 }
 
 const CATEGORY_COLOR: Record<KeywordCategory, { bg: string; border: string; text: string; chip: string; chipSelected: string }> = {
-  'AI・デジタル':    { bg: 'from-blue-900/20 to-blue-800/10', border: 'border-blue-500/30', text: 'text-blue-300', chip: 'bg-blue-500/10 border-blue-500/25 text-blue-300 hover:bg-blue-500/25', chipSelected: 'bg-blue-500/40 border-blue-400 text-blue-100 shadow-[0_0_8px_rgba(59,130,246,0.4)]' },
-  'エネルギー・GX': { bg: 'from-green-900/20 to-green-800/10', border: 'border-green-500/30', text: 'text-green-300', chip: 'bg-green-500/10 border-green-500/25 text-green-300 hover:bg-green-500/25', chipSelected: 'bg-green-500/40 border-green-400 text-green-100 shadow-[0_0_8px_rgba(34,197,94,0.4)]' },
-  '産業・製造・防衛': { bg: 'from-orange-900/20 to-orange-800/10', border: 'border-orange-500/30', text: 'text-orange-300', chip: 'bg-orange-500/10 border-orange-500/25 text-orange-300 hover:bg-orange-500/25', chipSelected: 'bg-orange-500/40 border-orange-400 text-orange-100 shadow-[0_0_8px_rgba(249,115,22,0.4)]' },
-  '医療・バイオ':    { bg: 'from-cyan-900/20 to-cyan-800/10', border: 'border-cyan-500/30', text: 'text-cyan-300', chip: 'bg-cyan-500/10 border-cyan-500/25 text-cyan-300 hover:bg-cyan-500/25', chipSelected: 'bg-cyan-500/40 border-cyan-400 text-cyan-100 shadow-[0_0_8px_rgba(6,182,212,0.4)]' },
-  '社会・生活':      { bg: 'from-purple-900/20 to-purple-800/10', border: 'border-purple-500/30', text: 'text-purple-300', chip: 'bg-purple-500/10 border-purple-500/25 text-purple-300 hover:bg-purple-500/25', chipSelected: 'bg-purple-500/40 border-purple-400 text-purple-100 shadow-[0_0_8px_rgba(168,85,247,0.4)]' },
+  'AI・デジタル':         { bg: 'from-blue-900/20 to-blue-800/10',    border: 'border-blue-500/30',   text: 'text-blue-300',   chip: 'bg-blue-500/10 border-blue-500/25 text-blue-300 hover:bg-blue-500/25',    chipSelected: 'bg-blue-500/40 border-blue-400 text-blue-100 shadow-[0_0_8px_rgba(59,130,246,0.4)]' },
+  'エネルギー・GX':       { bg: 'from-green-900/20 to-green-800/10',   border: 'border-green-500/30',  text: 'text-green-300',  chip: 'bg-green-500/10 border-green-500/25 text-green-300 hover:bg-green-500/25',   chipSelected: 'bg-green-500/40 border-green-400 text-green-100 shadow-[0_0_8px_rgba(34,197,94,0.4)]' },
+  '産業・製造・防衛':     { bg: 'from-orange-900/20 to-orange-800/10', border: 'border-orange-500/30', text: 'text-orange-300', chip: 'bg-orange-500/10 border-orange-500/25 text-orange-300 hover:bg-orange-500/25', chipSelected: 'bg-orange-500/40 border-orange-400 text-orange-100 shadow-[0_0_8px_rgba(249,115,22,0.4)]' },
+  '医療・バイオ':         { bg: 'from-cyan-900/20 to-cyan-800/10',     border: 'border-cyan-500/30',   text: 'text-cyan-300',   chip: 'bg-cyan-500/10 border-cyan-500/25 text-cyan-300 hover:bg-cyan-500/25',    chipSelected: 'bg-cyan-500/40 border-cyan-400 text-cyan-100 shadow-[0_0_8px_rgba(6,182,212,0.4)]' },
+  '社会・生活':           { bg: 'from-purple-900/20 to-purple-800/10', border: 'border-purple-500/30', text: 'text-purple-300', chip: 'bg-purple-500/10 border-purple-500/25 text-purple-300 hover:bg-purple-500/25', chipSelected: 'bg-purple-500/40 border-purple-400 text-purple-100 shadow-[0_0_8px_rgba(168,85,247,0.4)]' },
+  '農業・食・海洋':       { bg: 'from-lime-900/20 to-lime-800/10',     border: 'border-lime-500/30',   text: 'text-lime-300',   chip: 'bg-lime-500/10 border-lime-500/25 text-lime-300 hover:bg-lime-500/25',    chipSelected: 'bg-lime-500/40 border-lime-400 text-lime-100 shadow-[0_0_8px_rgba(132,204,22,0.4)]' },
+  'インフラ・建設・物流': { bg: 'from-amber-900/20 to-amber-800/10',   border: 'border-amber-500/30',  text: 'text-amber-300',  chip: 'bg-amber-500/10 border-amber-500/25 text-amber-300 hover:bg-amber-500/25',  chipSelected: 'bg-amber-500/40 border-amber-400 text-amber-100 shadow-[0_0_8px_rgba(245,158,11,0.4)]' },
+  '金融・経済安全保障':   { bg: 'from-yellow-900/20 to-yellow-800/10', border: 'border-yellow-500/30', text: 'text-yellow-300', chip: 'bg-yellow-500/10 border-yellow-500/25 text-yellow-300 hover:bg-yellow-500/25', chipSelected: 'bg-yellow-500/40 border-yellow-400 text-yellow-100 shadow-[0_0_8px_rgba(234,179,8,0.4)]' },
+  '環境・循環・素材':     { bg: 'from-teal-900/20 to-teal-800/10',     border: 'border-teal-500/30',   text: 'text-teal-300',   chip: 'bg-teal-500/10 border-teal-500/25 text-teal-300 hover:bg-teal-500/25',    chipSelected: 'bg-teal-500/40 border-teal-400 text-teal-100 shadow-[0_0_8px_rgba(20,184,166,0.4)]' },
 }
 
 const CATEGORY_ICON: Record<KeywordCategory, string> = {
-  'AI・デジタル':    '🤖',
-  'エネルギー・GX': '⚡',
-  '産業・製造・防衛': '🏭',
-  '医療・バイオ':    '🏥',
-  '社会・生活':      '🏙️',
+  'AI・デジタル':         '🤖',
+  'エネルギー・GX':       '⚡',
+  '産業・製造・防衛':     '🏭',
+  '医療・バイオ':         '🏥',
+  '社会・生活':           '🏙️',
+  '農業・食・海洋':       '🌾',
+  'インフラ・建設・物流': '🏗️',
+  '金融・経済安全保障':   '🛡️',
+  '環境・循環・素材':     '♻️',
 }
 
 // ── ResultCard ───────────────────────────────────────────────────────────────
@@ -47,7 +55,6 @@ function ResultCard({ result, onNavigate }: { result: Screener2Result; onNavigat
       onClick={() => onNavigate(result.ticker)}
       className="glass rounded-xl p-4 text-left card-hover border border-white/5 hover:border-white/15 w-full transition-all"
     >
-      {/* Header row */}
       <div className="flex items-start justify-between gap-2 mb-2">
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap mb-1">
@@ -84,7 +91,6 @@ function ResultCard({ result, onNavigate }: { result: Screener2Result; onNavigat
         </div>
       </div>
 
-      {/* Keyword tags */}
       <div className="flex flex-wrap gap-1 mb-3">
         {result.keywords.slice(0, 3).map(kw => {
           const cat = MARKET_KEYWORDS.find(m => m.id === kw.id)?.category
@@ -102,7 +108,6 @@ function ResultCard({ result, onNavigate }: { result: Screener2Result; onNavigat
         )}
       </div>
 
-      {/* Financials */}
       <div className="grid grid-cols-4 gap-2 text-center text-xs">
         {[
           { label: 'PER', value: result.per != null && result.per > 0 ? `${fmt(result.per)}倍` : '—' },
@@ -185,7 +190,6 @@ export default function Screener2Page() {
   const catColor = CATEGORY_COLOR[activeCategory]
   const selectedInCategory = keywordsInCategory.filter(k => selectedIds.has(k.id)).length
 
-  // Apply client-side filters
   const filteredResults = results.filter(r => {
     if (coreOnly && r.relevance !== 'core') return false
     if (maxMarketCap !== null && r.marketCap !== null && r.marketCap > maxMarketCap) return false
@@ -225,7 +229,7 @@ export default function Screener2Page() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 py-6 flex flex-col lg:flex-row gap-6">
-        {/* ── Left panel: keyword selector ─────────────────────────────── */}
+        {/* ── Left panel ────────────────────────────────────────────────── */}
         <div className="lg:w-[380px] shrink-0 flex flex-col gap-4">
 
           {/* Category tabs */}
@@ -243,9 +247,7 @@ export default function Screener2Page() {
                     key={cat}
                     onClick={() => setActiveCategory(cat)}
                     className={`text-xs px-2.5 py-1.5 rounded-lg border font-medium transition-all ${
-                      isActive
-                        ? `${col.chipSelected}`
-                        : `${col.chip}`
+                      isActive ? col.chipSelected : col.chip
                     }`}
                   >
                     {CATEGORY_ICON[cat]} {cat}
@@ -255,7 +257,7 @@ export default function Screener2Page() {
             </div>
           </div>
 
-          {/* Keyword chips for active category */}
+          {/* Keyword chips */}
           <div className={`glass rounded-2xl p-4 border ${catColor.border} bg-gradient-to-br ${catColor.bg}`}>
             <div className="flex items-center justify-between mb-3">
               <span className={`text-sm font-semibold ${catColor.text}`}>
@@ -285,7 +287,7 @@ export default function Screener2Page() {
             </div>
           </div>
 
-          {/* Selection summary + search button */}
+          {/* Selection summary + search */}
           <div className="glass rounded-2xl p-4 border border-white/8">
             <div className="flex items-center justify-between mb-3">
               <span className="text-sm font-semibold text-white">選択中のキーワード</span>
@@ -297,9 +299,7 @@ export default function Screener2Page() {
             </div>
 
             {selectedIds.size === 0 ? (
-              <p className="text-xs text-slate-500 text-center py-3">
-                上のキーワードを選択してください
-              </p>
+              <p className="text-xs text-slate-500 text-center py-3">上のキーワードを選択してください</p>
             ) : (
               <div className="flex flex-wrap gap-1.5 mb-4">
                 {Array.from(selectedIds).map(id => {
@@ -334,15 +334,14 @@ export default function Screener2Page() {
             </button>
           </div>
 
-          {/* About box */}
           <div className="glass rounded-2xl p-4 border border-white/5 text-xs text-slate-500 space-y-1.5">
-            <p className="text-slate-400 font-semibold text-xs">このスクリーナーについて</p>
-            <p>事業キーワードを選択すると、その分野に関連する国策銘柄を表示します。複数キーワードを選ぶと和集合（OR）で検索されます。</p>
+            <p className="text-slate-400 font-semibold">このスクリーナーについて</p>
+            <p>事業キーワードを選択すると、その分野に関連する国策銘柄を表示します。複数キーワードの選択はOR検索です。</p>
             <p className="text-slate-600">財務データはYahoo Financeからリアルタイム取得。</p>
           </div>
         </div>
 
-        {/* ── Right panel: results ──────────────────────────────────────── */}
+        {/* ── Right panel ──────────────────────────────────────────────── */}
         <div className="flex-1 min-w-0">
           {!searched && !loading && !error && (
             <div className="flex flex-col items-center justify-center h-64 text-center gap-3">
@@ -383,7 +382,6 @@ export default function Screener2Page() {
                 </button>
 
                 <div className="flex flex-wrap gap-x-6 gap-y-3">
-                  {/* Core only toggle */}
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setCoreOnly(v => !v)}
@@ -399,7 +397,6 @@ export default function Screener2Page() {
                     </span>
                   </div>
 
-                  {/* Market cap filter */}
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-xs text-slate-500">時価総額</span>
                     {CAP_OPTIONS.map(opt => (
@@ -419,7 +416,6 @@ export default function Screener2Page() {
                 </div>
               </div>
 
-              {/* Results header */}
               <div className="flex items-center justify-between mb-3">
                 <div>
                   <h2 className="text-white font-bold text-lg">
