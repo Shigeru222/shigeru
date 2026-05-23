@@ -489,6 +489,45 @@ export const MARKET_KEYWORDS: MarketKeyword[] = [
       { ticker: '9432.T', name: 'NTT',                reason: 'デジタル田園都市インフラ・光回線展開',               relevance: 'supporting' },
     ],
   },
+
+  // ── 追加キーワード ─────────────────────────────────────────────────────────
+  {
+    id: 'drone',
+    keyword: 'ドローン・空飛ぶクルマ',
+    category: '産業・製造・防衛',
+    themeId: 'aerospace',
+    description: '物流・農業・インフラ点検・防衛向けドローン及びeVTOL開発',
+    policyBasis: '改正航空法レベル4解禁（2022年）・ドローン新産業創出戦略・防衛無人機調達',
+    companies: [
+      { ticker: '6232.T', name: 'ACSL',               reason: '国産ドローン専業メーカー。防衛・物流・農業向け',        relevance: 'core' },
+      { ticker: '7272.T', name: 'ヤマハ発動機',        reason: '農業用無人ヘリ・ドローンの国内草分け企業',            relevance: 'core' },
+      { ticker: '4755.T', name: '楽天グループ',        reason: '楽天エアデリバリーでドローン配送を商用展開',           relevance: 'core' },
+      { ticker: '9202.T', name: 'ANA HD',             reason: 'ドローン物流・空飛ぶクルマ事業開発',                  relevance: 'core' },
+      { ticker: '9735.T', name: 'セコム',              reason: 'ドローン警備・自律巡回セキュリティサービス',           relevance: 'supporting' },
+      { ticker: '6503.T', name: '三菱電機',            reason: 'ドローン通信・管制・センサーシステム',                relevance: 'supporting' },
+      { ticker: '6594.T', name: 'ニデック',            reason: 'ドローン用小型高効率モーター・駆動系供給',            relevance: 'supporting' },
+      { ticker: '9432.T', name: 'NTT',                reason: 'ドローン運航管理・セルラードローン通信基盤',           relevance: 'supporting' },
+      { ticker: '7011.T', name: '三菱重工業',          reason: '防衛向け無人機・eVTOL研究開発',                      relevance: 'supporting' },
+    ],
+  },
+  {
+    id: 'methanation-process',
+    keyword: 'メタネーションプロセス技術',
+    category: 'エネルギー・GX',
+    themeId: 'gx',
+    description: 'CO₂メタン化プラント設計・触媒・EPC。既存ガスインフラ転用の鍵',
+    policyBasis: 'GI基金メタネーション3,000億円・経産省2030年都市ガス1%混入商用化',
+    companies: [
+      { ticker: '1963.T', name: '日揮HD',              reason: 'メタネーション・水素製造プラントのEPC最大手',          relevance: 'core' },
+      { ticker: '6366.T', name: '千代田化工建設',      reason: '合成燃料・水素・メタネーション設備設計',              relevance: 'core' },
+      { ticker: '6330.T', name: '東洋エンジニアリング', reason: '化学プラント・合成ガスプロセス技術',                 relevance: 'core' },
+      { ticker: '4188.T', name: '三菱ケミカルG',       reason: 'CO₂還元触媒・機能化学素材の研究開発',               relevance: 'core' },
+      { ticker: '4042.T', name: '東ソー',              reason: 'メタネーション用ゼオライト系触媒の製造',              relevance: 'core' },
+      { ticker: '4005.T', name: '住友化学',            reason: '合成ガス転換プロセス向け触媒・化学品供給',            relevance: 'supporting' },
+      { ticker: '7011.T', name: '三菱重工業',          reason: 'メタネーション・CCUS大型プラント建設・統合',          relevance: 'supporting' },
+      { ticker: '7013.T', name: 'IHI',                reason: 'メタネーション装置・アンモニア合成設備製造',           relevance: 'supporting' },
+    ],
+  },
 ]
 
 // ── Helpers ─────────────────────────────────────────────────────────────────
